@@ -1,0 +1,208 @@
+guide winter-veil/alliance
+title Feast of Winter Veil (Alliance)
+faction Alliance
+levels 1-60
+zone Ironforge
+category Events
+coords live
+keywords winter veil, christmas, holiday, presents, greench, metzen, reindeer, snowball, gingerbread, ironforge
+reward item 21310 "Gaily Wrapped Present"
+reward item 21327 "Ticking Present"
+reward text One of six holiday recipes from the Greench quests
+reward text Steamwheedle Cartel and Ironforge reputation
+why Presents, a holiday pet, a random recipe and easy reputation, all before the event ends on January 2.
+
+# Sources, read 2026-12-29: the WoW Forever quest pages of Wowhead and Icy Veins (ids, levels,
+# givers, places). The Greench's places are his spawns in pfQuest's data, which match where
+# players on Wowhead found him this month. The presents have no quest to take: clicking one
+# hands it in at once, hence `direct`.
+
+# ---- Presents (level 1, 10, 20 and 40)
+
+step Presents under the tree
+  zone Ironforge
+  tip The presents are here from December 25 until the event ends. Before December 25, skip the present steps.
+  turnin 99145 "A Winter Veil Gift" direct object 694801 @33.5,65.9 -- The Festive Mystery Gift toy
+  turnin 8767 "A Gently Shaken Gift" direct object 180746 @33.5,65.9 -- Holiday food and drink
+  turnin 8744 "A Carefully Wrapped Present" direct object 180743 @33.6,65.9 -- Winter Veil Cookies
+
+step Festive Gift
+  when level>=10
+  turnin 8803 "A Festive Gift" direct object 180793 @33.6,66.1 -- Wand of Holiday Cheer
+
+step Gaily Wrapped Present
+  when level>=20
+  tip Holds one of four pets. Many players cannot learn the Green Helper Box because of a bug: if yours fails, keep it.
+  turnin 8768 "A Gaily Wrapped Present" direct object 180747 @33.6,66.2
+
+step Ticking Present
+  when level>=40
+  tip Holds a Mechanical Greench, 5 Preserved Holly and sometimes a holiday recipe.
+  turnin 8769 "A Ticking Present" direct object 180748 @33.6,66.5
+
+# ---- City quests (level 10); the level 30 and 40 quests are picked up on the way
+
+step Wulmort Jinglepocket
+  when level>=10
+  when !onquest 7023
+  when !turnedin 7023
+  accept 7022 "Greatfather Winter is Here!" npc 13433 @33.4,67
+
+step Wulmort Jinglepocket: the stolen treats
+  when level>=30
+  accept 7042 "Stolen Winter Veil Treats" npc 13433 @33.4,67
+
+step Wulmort Jinglepocket: the missing reindeer
+  when level>=40
+  accept 8762 "Metzen the Reindeer" npc 13433 @33.4,67
+
+step Open the Smokywood Satchel
+  when onquest 8762
+  tip The Pouch of Reindeer Dust is inside. You need it to free Metzen, and you hand it in afterwards.
+  use 21315 "Smokywood Satchel" quest 8762.2 anywhere
+
+step Greatfather Winter
+  when onquest 7022
+  turnin 7022 "Greatfather Winter is Here!" npc 13444 @33.2,65.8
+
+step Greatfather Winter, with the quest from Stormwind
+  when onquest 7023
+  turnin 7023 "Greatfather Winter is Here!" npc 13444 @33.2,65.8
+
+step Milk and cookies
+  when level>=10
+  tip He wants 5 Gingerbread Cookies and an Ice Cold Milk. Cookies need Cooking, at any skill, unless you buy them.
+  accept 7025 "Treats for Greatfather Winter" npc 13444 @33.2,65.8
+
+step Learn Cooking
+  when onquest 7025
+  when !has 17197 x5
+  when !skill Cooking 1
+  tip Skip this step and the next three if you would rather buy the cookies.
+  train Cooking Apprentice
+
+step Gingerbread Cookie recipe
+  when onquest 7025
+  when !has 17197 x5
+  when !knows 21143
+  buy 17200 "Recipe: Gingerbread Cookie" npc 13433 @33.4,67 -- Wulmort Jinglepocket
+  learn 21143 "Gingerbread Cookie"
+
+step Cookie ingredients
+  when onquest 7025
+  when !has 17197 x5
+  tip Each cookie takes one Holiday Spices and one Small Egg. Birds in low-level zones drop the eggs.
+  buy 17194 "Holiday Spices" x5 npc 13433 @33.4,67 -- Wulmort Jinglepocket
+  auction 6889 "Small Egg" x5
+
+step Bake five cookies
+  when onquest 7025
+  when !has 17197 x5
+  tip Stand next to a cooking fire. Cookies bought from another player or the Auction House count too.
+  craft 21143 "Gingerbread Cookie" optional
+  collect 17197 "Gingerbread Cookie" x5 anywhere
+
+step Ice Cold Milk
+  when onquest 7025
+  buy 1179 "Ice Cold Milk" npc 5111 @18.2,51.4 -- Innkeeper Firebrew
+
+step Treats for Greatfather Winter
+  when onquest 7025
+  tip A second gift, the Smokywood Pastures Sampler, comes by mail later.
+  turnin 7025 "Treats for Greatfather Winter" npc 13444 @33.2,65.8
+
+step The Reason for the Season
+  when level>=10
+  accept 7062 "The Reason for the Season" npc 1365 @30.2,59.8 -- Goli Krumn, near the bank
+
+step Historian Karnik
+  when level>=10
+  turnin 7062 "The Reason for the Season" npc 2916 @77.2,11.8
+  accept 7063 "The Feast of Winter Veil" npc 2916 @77.2,11.8
+
+step King Magni Bronzebeard
+  zone Ironforge
+  when onquest 7063
+  tip Worth 200 reputation with Ironforge.
+  turnin 7063 "The Feast of Winter Veil" npc 2784 @39.4,55.8
+
+# ---- The Abominable Greench (level 30)
+
+step Strange Snowman
+  zone Alterac Mountains
+  when onquest 7042
+  tip He stands among three thin trees, south-west of the yeti cave.
+  turnin 7042 "Stolen Winter Veil Treats" npc 13636 @35.4,72.2
+
+step Strange Snowman: You're a Mean One...
+  zone Alterac Mountains
+  when turnedin 7042
+  accept 7043 "You're a Mean One..." npc 13636 @35.4,72.2
+
+step The Abominable Greench
+  loop
+  zone Alterac Mountains
+  when onquest 7043
+  tip The Greench is a level 36 elite: grouping up is advised, and the whole party gets the treats. He yells when he appears. If one spot is empty, ride on to the next.
+  goto 34.3,68.1
+  goto 40.8,67.8
+  goto 41.4,63.6
+  goto 31.6,50.8
+  goto 29.9,61
+  collect 17662 "Stolen Treats" quest 7043.1 npc 13602
+
+# ---- Metzen the Reindeer (level 40)
+
+step Free Metzen
+  zone Searing Gorge
+  when onquest 8762
+  tip He can be freed in either place, and you need only one. The guards are around level 45, and the Dark Iron camp is packed: bring a friend if you are near 40.
+  talk 15664 "Metzen the Reindeer" quest 8762.1 @68.6,34.4 map 1427 live either -- Searing Gorge: the Dark Iron camp in the northeast
+  talk 15664 "Metzen the Reindeer" quest 8762.1 @73.2,48 map 1446 live either -- Tanaris: in a small stable at Lost Rigger Cove
+
+# ---- Back in Ironforge: all the hand-ins
+
+step Wulmort Jinglepocket: Stolen Treats
+  zone Ironforge
+  when onquest 7043
+  turnin 7043 "You're a Mean One..." npc 13433 @33.4,67
+
+step Wulmort Jinglepocket: a thank you
+  zone Ironforge
+  when turnedin 7043
+  accept 7045 "A Smokywood Pastures' Thank You!" npc 13433 @33.4,67
+
+step Wulmort Jinglepocket: Metzen is free
+  zone Ironforge
+  when onquest 8762
+  tip Pays 5 Preserved Holly and 200 Steamwheedle Cartel reputation.
+  turnin 8762 "Metzen the Reindeer" npc 13433 @33.4,67
+
+step Greatfather Winter: your recipe
+  zone Ironforge
+  when onquest 7045
+  tip The Smokywood Pastures Special Gift holds one of six recipes at random.
+  turnin 7045 "A Smokywood Pastures' Thank You!" npc 13444 @33.2,65.8
+
+# ---- Optional extras
+
+step The Hero of the Day
+  zone Ironforge
+  when skill Cooking 300
+  when turnedin 8762
+  when !turnedin 8763
+  tip Costs 5 gold and a Deeprock Salt for 5 Preserved Holly, once. The holly may be cheaper at the Auction House: skip this step if so.
+  accept 8763 "The Hero of the Day" npc 13433 @33.4,67
+
+step Holly Preserver
+  zone Ironforge
+  when onquest 8763
+  auction 8150 "Deeprock Salt" x1
+  money 5g
+  turnin 8763 "The Hero of the Day" object 180715 @34.6,68.3
+
+step Snowballs and Winter Revelers
+  zone Ironforge
+  tip The pets need a Snowball each time you summon them. Preserved Holly turns your mount into a reindeer: do not use it while disguised by a Winter Wondervolt, or it is wasted.
+  buy 17202 "Snowball" npc 13433 @33.4,67 optional -- Wulmort Jinglepocket
+  task "/kiss a Winter Reveler at an inn" -- Gives Fresh Holly or Mistletoe, once an hour

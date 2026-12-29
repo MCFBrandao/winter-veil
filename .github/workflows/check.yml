@@ -1,0 +1,47 @@
+# Checks the guides with Polestar's own tools: lint against the game data, then a playtest.
+# Based on the workflow Polestar's `polestar new` writes for a community guide.
+name: Check the guides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  POLESTAR_COMMIT: faf271e1798a8e984bcf1983a5a5deb93d971d59
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: QuestieDB (Forever's quests, NPCs and items)
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/questiedb.zip" https://github.com/Questie/QuestieDB/releases/download/v1.1.12/QuestieDB-1.1.12-Forever.zip
+          echo "1655d0cd8eb0354f3b0cbcc4b709cc51b14dfde514208b3c4f851b503f45e070  $RUNNER_TEMP/questiedb.zip" | sha256sum -c -
+          unzip -q -o "$RUNNER_TEMP/questiedb.zip" -d "$RUNNER_TEMP/questiedb"
+      - name: Install Polestar
+        run: |
+          git init -q "$RUNNER_TEMP/polestar"
+          cd "$RUNNER_TEMP/polestar"
+          git fetch -q --depth 1 https://github.com/Polestar-Guides/polestar "$POLESTAR_COMMIT"
+          git checkout -q FETCH_HEAD
+          npm link
+          cargo build --release --locked --manifest-path rust/Cargo.toml -p forge
+          rust/target/release/forge data build --no-web-xp --no-web-zones --questie "$RUNNER_TEMP/questiedb/QuestieDB"
+          echo "$RUNNER_TEMP/polestar/rust/target/release" >> "$GITHUB_PATH"
+      - name: Lint
+        run: forge guide lint
+      - name: Playtest
+        run: polestar playtest
