@@ -4,11 +4,12 @@ A Polestar community guide for the Winter Veil event in WoW: Forever, with one g
 
 Each guide covers, for the levels you have reached:
 
+- a shopping list first: the Auction House, then the vendors
 - the presents under the tree in Ironforge or Orgrimmar (from December 25)
 - the city quests, from level 10
 - the Abominable Greench in Alterac Mountains, from level 30
 - Metzen the Reindeer in Searing Gorge or Tanaris, from level 40
-- optional extras: the Hero of the Day, snowballs and Winter Revelers
+- optional extras: the Hero of the Day and Winter Revelers
 
 Quest, item and place data was checked on December 29, 2026 against the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
