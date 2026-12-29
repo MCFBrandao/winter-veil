@@ -17,6 +17,45 @@ why Presents, a holiday pet, a random recipe and easy reputation, all before the
 # players on Wowhead found him this month. The presents have no quest to take: clicking one
 # hands it in at once, hence `direct`.
 
+# ---- Shopping: everything the guide uses, the Auction House first, then the vendors
+
+step Auction House: Small Eggs
+  when level>=10
+  when !turnedin 6962
+  when !has 17197 x5
+  tip For the cookies Greatfather Winter asks for. You can buy five finished Gingerbread Cookies instead: the baking steps are then skipped.
+  auction 6889 "Small Egg" x5
+
+step Auction House: Deeprock Salt
+  when level>=40
+  when skill Cooking 300
+  when !turnedin 8799
+  tip For the optional quest The Hero of the Day, which also costs 5 gold. Skip this if you do not want 5 more Preserved Holly.
+  auction 8150 "Deeprock Salt" x1
+
+step Penney Copperpinch: recipe
+  when level>=10
+  when !turnedin 6962
+  when !has 17197 x5
+  when !knows 21143
+  buy 17200 "Recipe: Gingerbread Cookie" npc 13420 @53.2,65.9
+
+step Penney Copperpinch: spices
+  when level>=10
+  when !turnedin 6962
+  when !has 17197 x5
+  buy 17194 "Holiday Spices" x5 npc 13420 @53.2,65.9
+
+step Penney Copperpinch: snowballs
+  when level>=20
+  tip The holiday pets use up a Snowball each time you summon them.
+  buy 17202 "Snowball" x5 npc 13420 @53.2,65.9
+
+step Innkeeper Gryshka: milk
+  when level>=10
+  when !turnedin 6962
+  buy 1179 "Ice Cold Milk" npc 6929 @54.1,68.4
+
 # ---- Presents (level 1, 10, 20 and 40)
 
 step Presents under the tree
@@ -77,41 +116,30 @@ step Great-father Winter, with the quest from Undercity
 
 step Milk and cookies
   when level>=10
-  tip He wants 5 Gingerbread Cookies and an Ice Cold Milk. Cookies need Cooking, at any skill, unless you buy them.
+  tip He wants 5 Gingerbread Cookies and an Ice Cold Milk.
   accept 6962 "Treats for Great-father Winter" npc 13445 @52.4,68.8
 
 step Learn Cooking
   when onquest 6962
   when !has 17197 x5
   when !skill Cooking 1
-  tip Skip this step and the next three if you would rather buy the cookies.
+  tip Any skill is enough for the cookies.
   train 3399 "Zamja" @57.4,54
   skill Cooking 1
 
-step Gingerbread Cookie recipe
+step Learn the cookie recipe
   when onquest 6962
   when !has 17197 x5
   when !knows 21143
-  buy 17200 "Recipe: Gingerbread Cookie" npc 13420 @53.2,65.9 -- Penney Copperpinch
+  tip Right-click the recipe you bought.
   learn 21143 "Gingerbread Cookie"
-
-step Cookie ingredients
-  when onquest 6962
-  when !has 17197 x5
-  tip Each cookie takes one Holiday Spices and one Small Egg. Birds in low-level zones drop the eggs.
-  buy 17194 "Holiday Spices" x5 npc 13420 @53.2,65.9 -- Penney Copperpinch
-  auction 6889 "Small Egg" x5
 
 step Bake five cookies
   when onquest 6962
   when !has 17197 x5
-  tip Stand next to a cooking fire. Cookies bought from another player or the Auction House count too.
+  tip Stand next to a cooking fire.
   craft 21143 "Gingerbread Cookie" optional
   collect 17197 "Gingerbread Cookie" x5 anywhere
-
-step Ice Cold Milk
-  when onquest 6962
-  buy 1179 "Ice Cold Milk" npc 6929 @54.1,68.4 -- Innkeeper Gryshka
 
 step Treats for Great-father Winter
   when onquest 6962
@@ -198,18 +226,17 @@ step The Hero of the Day
   when skill Cooking 300
   when turnedin 8746
   when !turnedin 8799
-  tip Costs 5 gold and a Deeprock Salt for 5 Preserved Holly, once. The holly may be cheaper at the Auction House: skip this step if so.
+  tip Costs 5 gold and the Deeprock Salt you bought for 5 Preserved Holly, once. The holly may be cheaper at the Auction House: skip this step if so.
   accept 8799 "The Hero of the Day" npc 13418 @53.2,66.6
 
 step Holly Preserver
   zone Orgrimmar
   when onquest 8799
-  auction 8150 "Deeprock Salt" x1
+  collect 8150 "Deeprock Salt" x1 anywhere
   money 5g
   turnin 8799 "The Hero of the Day" object 180715 @53.3,67.1
 
-step Snowballs and Winter Revelers
+step Winter Revelers
   zone Orgrimmar
-  tip The pets need a Snowball each time you summon them. Preserved Holly turns your mount into a reindeer: do not use it while disguised by a Winter Wondervolt, or it is wasted.
-  buy 17202 "Snowball" npc 13420 @53.2,65.9 optional -- Penney Copperpinch
+  tip Preserved Holly turns your mount into a reindeer: do not use it while disguised by a Winter Wondervolt, or it is wasted.
   task "/kiss a Winter Reveler at an inn" -- Gives Fresh Holly or Mistletoe, once an hour
