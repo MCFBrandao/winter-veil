@@ -85,7 +85,8 @@ step Learn Cooking
   when !has 17197 x5
   when !skill Cooking 1
   tip Skip this step and the next three if you would rather buy the cookies.
-  train Cooking Apprentice
+  train 3399 "Zamja" @57.4,54
+  skill Cooking 1
 
 step Gingerbread Cookie recipe
   when onquest 6962
