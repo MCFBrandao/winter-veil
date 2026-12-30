@@ -4,7 +4,8 @@ A Polestar community guide for the Winter Veil event in WoW: Forever, with one g
 
 Each guide covers, for the levels you have reached:
 
-- a shopping list first: the Auction House, then the vendors
+- a level check first, listing which parts open at levels 1, 10, 20, 30 and 40
+- the shopping list: the Auction House, then the vendors
 - the presents under the tree in Ironforge or Orgrimmar (from December 25)
 - the city quests, from level 10
 - the Abominable Greench in Alterac Mountains, from level 30
