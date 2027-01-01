@@ -4,7 +4,7 @@ A Polestar community guide for the Winter Veil event in WoW: Forever, with one g
 
 Each guide covers, for the levels you have reached:
 
-- a level check first, listing which parts open at levels 1, 10, 20, 30 and 40
+- a level check first, listing which parts open at levels 1, 10, 20, 30 and 40, with a tip on what to do first if the event is about to end
 - the shopping list: the Auction House, then the vendors
 - the presents under the tree in Ironforge or Orgrimmar (from December 25)
 - the city quests, from level 10
