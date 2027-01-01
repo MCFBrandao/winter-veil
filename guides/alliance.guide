@@ -17,17 +17,17 @@ why Presents, a holiday pet, a random recipe and easy reputation, all before the
 # players on Wowhead found him this month. The presents have no quest to take: clicking one
 # hands it in at once, hence `direct`.
 
-# ---- Level check: tells the player which parts they get, and holds nobody back by level
+# ---- Level check and last day tip: shown at every level, and holds nobody back by level
 
-step Check your level
-  when level<40
-  tip The guide skips the parts above your level. Come back to it when you level up during the event.
+step Check your level and the time left
+  tip The event ends early on January 2, 2027. The exact hour is not confirmed, so treat January 1 as the last day. Short on time? Skip ahead to the presents, then do the city quests, then the Greench and Metzen, and hand everything in before the event ends.
+  note "The guide skips the parts above your level. Come back to it when you level up during the event."
   note "Level 1: the first presents under the tree"
   note "Level 10: the cookie shopping, the city quests and the Festive Gift"
   note "Level 20: the present with a holiday pet, and snowballs"
   note "Level 30: the Abominable Greench"
   note "Level 40: Metzen, the Ticking Present and the Hero of the Day (also needs 300 Cooking)"
-  task "Check which parts your level opens, then tick this"
+  task "Check your level and the time left, then tick this"
 
 # ---- Shopping: everything the guide uses, the Auction House first, then the vendors
 
