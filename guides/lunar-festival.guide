@@ -5,25 +5,26 @@ zone Moonglade
 category Events
 folder Lunar Festival
 coords live
-keywords lunar festival, elder, elders, coin of ancestry, omen, moonglade, fireworks, rocket, festive dress, elune's candle, elune's lantern
-reward item 21157 21538 21539 21541 21543 21544
+keywords lunar festival, elder, elders, coin of ancestry, omen, moonglade, fireworks, rocket, elune's candle, elune's lantern
 reward item 21713 "Elune's Candle"
 reward item 21540 "Elune's Lantern"
-reward text Reputation with your whole faction from every elder
-why Outfits, toys and easy reputation from visiting the elders, only from February 2 to 16.
+reward text 50 reputation with your whole faction from every elder
+why Two toys and easy reputation from visiting the elders, only from February 2 to 16.
 
 # Sources, read 2027-01-02: Wowhead's WoW Forever quest pages (ids, levels, rewards); Polestar's
 # forever-db and QuestieDB for Forever (places, coin costs), which agree with each other; Wowhead's
 # Classic guide (landmarks). The event has not run in Forever yet, so places are the Classic ones on
 # Forever's maps. An elder's quest has only a hand-in text: one talk completes it, hence `direct`.
-# Where sources disagree: an elder's reputation is 50 on Wowhead and Icy Veins but 75 in Polestar's
-# data, so no number is given; the rocket quests' recipes follow Polestar (gone), not Wowhead.
+# Outdated facts, ignored: 75 reputation per elder (Polestar's data; 50 on Wowhead, Icy Veins, QuestieDB
+# and RankedBoost for Forever). The Classic coin quests 8863-8865 and 8876-8882 (outfits, dumplings,
+# rocket, launcher and tailoring recipes): Wowhead and Polestar still list them, but Icy Veins' Forever
+# database has none of those tried, and RankedBoost, checked against the game on 2026-12-22, says ten are gone.
 # Left out: Mossheart (98977) and Frostleaf (98983), new in Forever, whose places nobody knows yet.
 
 # ---- Level check: shown at every level, and holds nobody back
 
 step Check your level and the time left
-  tip The festival ends on February 16, 2027, at 10 AM Pacific time by Wowhead's calendar, so treat February 15 as the last day. Short on time? Visit the elders in your own capitals and starting zones: that is 6 coins, enough for an outfit.
+  tip The festival ends on February 16, 2027, at 10 AM Pacific time by Wowhead's calendar, so treat February 15 as the last day. Short on time? Visit the elders in your own capitals and starting zones: that is 6 coins, and Elune's Candle costs 5.
   note "The guide skips the zones above your level. Come back to it when you level up during the event."
   note "Level 1: the fireworks, Moonglade, your capitals and your starting zones"
   note "Level 10: Westfall, Loch Modan, Darkshore, Silverpine, The Barrens and Elune's Candle"
@@ -108,13 +109,13 @@ step Lunar Festival Harbinger: your invitation
 step Elder Hammershout, Stormwind City
   only Alliance
   zone Stormwind City
-  tip Your first elder. Each one gives a Coin of Ancestry and reputation with your whole faction.
+  tip Your first elder. Each one gives a Coin of Ancestry and 50 reputation with your whole faction.
   turnin 8646 "Hammershout the Elder" direct npc 15562 @36.3,66.1 -- In the Park
 
 step Elder Darkhorn, Orgrimmar
   only Horde
   zone Orgrimmar
-  tip Your first elder. Each one gives a Coin of Ancestry and reputation with your whole faction.
+  tip Your first elder. Each one gives a Coin of Ancestry and 50 reputation with your whole faction.
   turnin 8677 "Darkhorn the Elder" direct npc 15579 @41.1,33.8 -- In the Valley of Wisdom
 
 # ---- Moonglade
@@ -652,23 +653,13 @@ step Elune's Candle
   zone Moonglade
   when level>=10
   when has 21100 x5
-  tip Want an outfit more, and hold fewer than 10 coins? Skip this step.
   turnin 8862 "Elune's Candle" direct npc 15864 @53.6,35.3 -- Costs 5 Coins of Ancestry
-
-step A festive outfit
-  zone Moonglade
-  when has 21100 x5
-  turnin 8864 "Festive Lunar Dresses" direct either npc 15864 @53.6,35.3 -- Costs 5 coins: a green, pink or purple dress
-  turnin 8865 "Festive Lunar Pant Suits" direct either npc 15864 @53.6,35.3 -- Costs 5 coins: a black, teal or blue pant suit
-  task "I am keeping my coins" either
 
 step Spend the other coins
   zone Moonglade
   when has 21100
-  tip Do not spend coins on Small, Large, Cluster or Large Cluster Rockets: those quests no longer give their recipes in Forever.
-  note "Valadar: 8 Festival Dumplings for 1 coin, or another outfit for 5"
-  note "Fariel, 5 coins each: the Festive Recipes for Tailoring (level 50), the Firework Launcher (level 45) and the Cluster Launcher (level 55) for Engineering"
-  task "Spend your coins with Valadar or Fariel Starsong" @53.8,35.3
+  tip Elune's Candle is the only coin reward confirmed for Forever. Fariel Starsong stands beside Valadar: see what each of them offers you.
+  task "Look at what Valadar and Fariel Starsong offer for your coins" @53.8,35.3
 
 # ---- Omen, a raid
 
