@@ -6,6 +6,7 @@ guide menu, under Events, and new events arrive as updates.
 | Event | Guide | When |
 | --- | --- | --- |
 | Stranglethorn Fishing Extravaganza | one for both factions | every Sunday |
+| Darkmoon Faire | Alliance; the Horde guide follows | one week each month |
 | Feast of Winter Veil | one for each faction | December 15 to January 2 |
 
 ## Feast of Winter Veil
