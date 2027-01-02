@@ -90,23 +90,24 @@ step Catch 40 Speckled Tastyfish
   collect 19807 "Speckled Tastyfish" x40 either
   task "The contest is over: take what I have to Booty Bay" either
 
+# No `when has` for the fish here or for the coin below: the hand-in takes the fish, and a coin that
+# reaches the bags a moment later would find its step already passed for good.
 step Riggle Bassbait: claim your win
-  when has 19807 x40
   tip Hearth to Booty Bay and hand him all 40 at once. The first 250 players win the pole, the coin and the title. The pole needs 300 Fishing to equip.
   turnin 8193 "Master Angler" direct npc 15077 @27.4,76.9 either reward 19970 274026 "Extravagant Extravaganza Coin" rare
-  task "All the winning places are gone" either
+  task "No win: fewer than 40 fish, or all places gone" either
 
 # ---- Prizes and trades, all beside Riggle
 
 step Jang: choose your prize
-  when has 274026
+  when turnedin 8193
   tip One coin buys one prize, so pick the one you want most. You can win another coin next Sunday.
   buy 276274 "Surfer Shoes" npc 15078 either -- Walk on water for 5 minutes, once an hour
   buy 19979 "Hook of the Master Angler" npc 15078 either -- Breathe underwater and swim 25% faster
   buy 276275 "Bitter Baitling" npc 15078 either -- A pet
   buy 276272 "Master Angler's Fishing Hat" npc 15078 either -- For looks only
   buy 276273 "Empty Fish Bucket" npc 15078 either -- Off-hand, for looks only
-  task "Keep the coin for now" either
+  task "Keep the coin for now, or I have none" either
 
 step Fishbot 5000: Brownell's Blue Striped Racer
   when has 19803
