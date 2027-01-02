@@ -11,16 +11,18 @@ reward item 21812 "Box of Chocolates"
 why One of six holiday outfits for a short quest chain, open from level 1, between February 11 and 16.
 
 # Sources, read 2027-01-02. Quests, givers and rewards: the WoW Forever quest pages of Wowhead.
+# Bundles, collections, city buffs, Adored and Heartbroken: Wowhead's Forever item and spell pages.
 # Places and quest order: QuestieDB's Forever data. Dates: the game's calendar, and the client
-# data on foreverdb.net. Gift rules and city buffs: the WoW Classic guides of Wowhead and
-# Warcraft Tavern, as nobody has played this event in Forever yet.
+# data on foreverdb.net. Nobody has played this event in Forever yet, so how gifts are handed out is
+# known only from WoW Classic: every line that rests on that says "In WoW Classic".
 
 # ---- Level check: shown at every level, and holds nobody back
 
 step Check your level and the time left
   tip The event runs from February 11 to the morning of February 16, 2027. Short on time? Do the quest chain and leave the gift hunt.
   note "Level 1: every quest and gift in this guide"
-  note "The last stop is in the hills above Hillsbrad Foothills, where most enemies are level 20 to 40. Below level 30, keep to the road or bring a friend."
+  note "The last stop is in the hills above Hillsbrad Foothills, where enemies are about level 20 to 30. Below level 20, bring a friend."
+  note "This is the event's first year in WoW Forever. Tips that say 'In WoW Classic' are not confirmed here yet."
   task "Check your level and the time left, then tick this"
 
 # ---- Shopping: nothing here comes from the Auction House, so it is one innkeeper for each faction
@@ -29,7 +31,7 @@ step Innkeeper Allison: perfume, cologne and Love Tokens
   only Alliance
   zone Stormwind City
   when !turnedin 9024
-  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each, and used ones count. For the gift hunt at the end, buy about 60 more Love Tokens; every city's innkeeper sells them.
+  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each. The optional gift hunt at the end needs at least 45 more Love Tokens; every city's innkeeper sells them.
   buy 21829 "Perfume Bottle" npc 6740
   buy 21833 "Cologne Bottle" npc 6740
   buy 21815 "Love Token" x10 npc 6740
@@ -38,7 +40,7 @@ step Innkeeper Norman: perfume, cologne and Love Tokens
   only Horde
   zone Undercity
   when !turnedin 8979
-  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each, and used ones count. For the gift hunt at the end, buy about 60 more Love Tokens; every city's innkeeper sells them.
+  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each. The optional gift hunt at the end needs at least 45 more Love Tokens; every city's innkeeper sells them.
   buy 21829 "Perfume Bottle" npc 6741
   buy 21833 "Cologne Bottle" npc 6741
   buy 21815 "Love Token" x10 npc 6741
@@ -55,10 +57,10 @@ step A card from a guard
   only Alliance
   zone Stormwind City
   when onquest 8903
-  tip Wear Perfume for male guards and Cologne for female ones, then give a Love Token to a guard with a heart overhead. Open the gift: the card comes by chance, so try several guards. The keep has plenty.
+  tip Put on your scent, give a Love Token to a City Guard or Patroller with a heart overhead, and open the gift. In WoW Classic, Perfume works on men and Cologne on women, and the card comes by chance: try several guards.
   use 21829 "Perfume Bottle" anywhere optional
   use 21833 "Cologne Bottle" anywhere optional
-  collect 22143 "Stormwind Guard's Card" quest 8903.1 @80.6,37.9
+  collect 22143 "Stormwind Guard's Card" quest 8903.1 @62.6,77
 
 step Aristan Mottar: the card
   only Alliance
@@ -73,7 +75,7 @@ step Aristan Mottar: a hunch
 step Morgan Pestle
   only Alliance
   zone Stormwind City
-  tip He keeps one Perfume Bottle and one Cologne Bottle, used or new.
+  tip He keeps one Perfume Bottle and one Cologne Bottle. In WoW Classic, used bottles count.
   turnin 9024 npc 279
   accept 9025 npc 279
 
@@ -115,10 +117,10 @@ step A card from a Guardian
   only Horde
   zone Undercity
   when onquest 8904
-  tip Wear Perfume or Cologne, then give a Love Token to an Undercity Guardian with a heart overhead. Open the gift: the card comes by chance, so try several Guardians.
+  tip Put on your scent, give a Love Token to an Undercity Guardian with a heart overhead, and open the gift. In WoW Classic, Guardians like either scent, and the card comes by chance: try several.
   use 21829 "Perfume Bottle" anywhere optional
   use 21833 "Cologne Bottle" anywhere optional
-  collect 22145 "Guardian's Moldy Card" quest 8904.1 @66.7,44.7
+  collect 22145 "Guardian's Moldy Card" quest 8904.1 @66.4,49.7
 
 step Fenstad Argyle: the card
   only Horde
@@ -134,7 +136,7 @@ step Fenstad Argyle: a hunch
 step Apothecary Zinge
   only Horde
   zone Undercity
-  tip He keeps one Perfume Bottle and one Cologne Bottle, used or new.
+  tip He keeps one Perfume Bottle and one Cologne Bottle. In WoW Classic, used bottles count.
   turnin 8979 npc 5204
   accept 8980 npc 5204
 
@@ -163,9 +165,9 @@ step Mara Rennick
 step The path to Ravenholdt
   zone Hillsbrad Foothills
   when onquest 9028,8984
-  tip The path starts in the hills north of Durnholde Keep and climbs through a tunnel to Ravenholdt Manor.
+  tip The path starts in the hills north of Durnholde Keep and climbs to a tunnel, with two Ravenholdt Guards in front, that leads to Ravenholdt Manor.
   goto 75,24 "The foot of the path" era
-  goto 77,18 "The tunnel" era
+  goto 77.2,20 "The tunnel"
 
 step Behind Ravenholdt Manor
   zone Hillsbrad Foothills
@@ -187,10 +189,11 @@ step Fragrant Cauldron: your outfit
 # ---- Optional: the gift hunt
 
 step The gift hunt (optional)
-  tip You have the event's main reward. The gift hunt takes an hour or more across three cities: each city pays a one-hour buff, and all three together a vote for a leader, chocolates, and rose petals or arrows.
-  note "Perfume works on men and Cologne on women. Offer a Love Token to people with a heart over their head."
-  note "Guards give cards, townsfolk give local gifts, and both can give pledges."
-  note "Adored lasts an hour: you still get gifts, only smaller ones. Heartbroken stops all gifts for an hour, unless another player gives you a Friendship Bracelet."
+  tip You have the event's main reward. The gift hunt is 45 gifts across three cities, and took players hours in WoW Classic. Each city pays a one-hour buff, and all three together a vote for a leader, chocolates, and rose petals or arrows.
+  note "Offer a Love Token to people with a heart over their head. In WoW Classic, Perfume works on men and Cologne on women."
+  note "In WoW Classic, guards give cards and pledges of loyalty, and townsfolk give the city's own gift."
+  note "Heartbroken: you cannot give Love Tokens for an hour. Another player can cheer you up with an Unbestowed Friendship Bracelet."
+  note "Adored lasts an hour. In WoW Classic you still get gifts meanwhile, only smaller ones."
   task "Tick this to start the gift hunt, or stop here"
 
 step Ironforge: fifteen gifts
