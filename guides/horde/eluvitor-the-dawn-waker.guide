@@ -105,11 +105,7 @@ step The Ancient Skyborne Blade
   when !turnedin 97029
   zone Zephras Isle
   tip An old sword sticks in the ground in one of five places. Ride from one to the next until you find it.
-  goto 47.6,71.9 "Sword, place 1" optional
-  goto 48.9,72.7 "Sword, place 2" optional
-  goto 59.9,82.2 "Sword, place 3" optional
-  goto 66.2,43.2 "Sword, place 4" optional
-  goto 50.5,44.4 "Sword, place 5" optional
+  note "The five places: 47.6,71.9 and 48.9,72.7 and 59.9,82.2 and 66.2,43.2 and 50.5,44.4."
   collect 264501 @47.6,71.9            -- Ancient Skyborne Blade
 
 step Ealaane Nimbuswalker: Eluvi'ana
@@ -325,7 +321,6 @@ step Abyssal Mote: Loramus Thalipedes
   complete 3141 @60.8,66.4
   turnin 3141
   accept 3508
-  complete 3508 @60.8,66.4
   turnin 3508
   accept 3509
 
