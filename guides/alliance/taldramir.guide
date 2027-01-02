@@ -1,0 +1,874 @@
+guide winter-veil/alliance/taldramir
+title Taldramir, the Whispering Wood
+category Dungeons
+folder Alliance · Legendaries
+faction Alliance
+levels 60-60
+zone Mount Hyjal
+coords live
+keywords Taldramir, legendary, legendary staff, Twisted Bough of the World Tree, Nythus the Dreambound, Noruu, Elaren Stargrove, Zavirax, Undying Leaves, Saturated Power, Make a Deal, Prove Your Work, Letter of Recommendation, Necessary Preparations
+why The legendary healing staff for Druids, Priests and Shamans, as far as it is known, with the six vessels for the crafters.
+
+# SHARED GUIDE: the same text belongs in the packs dungeon-quests and winter-veil (Polestar - World Events). Only the first line differs. Change both together.
+# Quests 94859 94862 94874 95073 94916 94922 95013 95249 100246 95057 and 94915; the letters and vessels follow for the crafters.
+# Nobody had finished the staff on 2026-12-29, so the guide stops after 95057.
+# Sources: https://conquestcapped.com/guides/wow-forever/taldramir/ (who drops the bough, state of the last steps)
+#          https://www.wowhead.com/forever/guide/raids/taldramir-the-whispering-wood-legendary-walkthrough
+#          https://db.icy-veins.com/wow-forever/quests/categories/legendary/
+#          https://www.method.gg/wow-forever/how-to-get-taldramir-the-whispering-wood-legendary-healing-staff-in-wow-forever
+# Things inside have no map position, so the arrow leads to the entrance.
+
+step Minimum level
+  zone Ironforge
+  tip You need level 60 for the raid and its quests, and the guide goes on by itself once you reach it.
+  level 60
+
+step The Twisted Bough of the World Tree
+  only Druid, Priest, Shaman
+  when !has 266151
+  when !onquest 94859
+  when !turnedin 94859
+  zone Mount Hyjal
+  tip Nythus the Dreambound drops it in the Hyjal Summit raid, the boss before the last one. Only Druids, Priests and Shamans can loot it. Agree with your raid who gets the first one, because the staff takes weeks of work by everyone.
+  enter "Hyjal Summit" @89.8,32.7 optional
+  collect 266151 "Twisted Bough of the World Tree" @89.8,32.7
+
+step Auction House: the six letters
+  only Druid, Priest, Shaman
+  when has 266151
+  when !turnedin 100246
+  zone Ironforge
+  tip Only if you own the Twisted Bough of the World Tree. Each trader wants goods from one profession before writing a letter. Friends can craft these for you.
+  auction 9187 x2                      -- Elixir of Greater Agility
+  auction 5996 x3                      -- Draught of Water Breathing
+  auction 13444 x5                     -- Major Mana Potion
+  auction 16206 x1                     -- Arcanite Rod
+  auction 12644 x10                    -- Dense Grinding Stone
+  auction 7945 x1                      -- Big Black Mace
+  auction 12655 x8                     -- Enchanted Thorium Bar
+  auction 12810 x8                     -- Enchanted Leather
+  auction 15846 x1                     -- Salt Shaker
+  auction 16000 x3                     -- Thorium Tube
+  auction 18641 x5                     -- Dense Dynamite
+  auction 15564 x4                     -- Rugged Armor Kit
+  auction 15407 x1                     -- Cured Rugged Hide
+  auction 8197 x1                      -- Nightscape Boots
+  auction 14048 x10                    -- Bolt of Runecloth
+  auction 13856 x1                     -- Runecloth Belt
+  auction 10041 x1                     -- Dreamweave Circlet
+  task "I have the goods, or I will get them later" optional
+
+step Auction House: Alchemy vessel
+  when has 268605
+  when skill Alchemy 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Blessed Moonwell Water and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything.
+  auction 13468 x12                    -- Black Lotus
+  auction 13463 x32                    -- Dreamfoil
+
+step Auction House: Blacksmithing vessel
+  when has 268606
+  when skill Blacksmithing 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Dark Iron Brazier and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything.
+  auction 12360 x12                    -- Arcanite Bar
+  auction 11371 x28                    -- Dark Iron Bar
+
+step Auction House: Enchanting vessel
+  when has 268607
+  when skill Enchanting 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Wisplight Lantern and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything.
+  auction 20725 x12                    -- Nexus Crystal
+  auction 16203 x8                     -- Greater Eternal Essence
+  auction 16204 x8                     -- Illusion Dust
+
+step Auction House: Engineering vessel
+  when has 268608
+  when skill Engineering 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Moongazer's Lens and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything.
+  auction 16006 x12                    -- Delicate Arcanite Converter
+  auction 16000 x5                     -- Thorium Tube
+  auction 7191 x8                      -- Fused Wiring
+  auction 15992 x6                     -- Dense Blasting Powder
+
+step Auction House: Leatherworking vessel
+  when has 268609
+  when skill Leatherworking 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Drums of Glory and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything.
+  auction 15407 x12                    -- Cured Rugged Hide
+  auction 8170 x48                     -- Rugged Leather
+
+step Auction House: Tailoring vessel
+  when has 268610
+  when skill Tailoring 300
+  zone Ironforge
+  tip Only for the crafter who holds the letter. These are the materials for the Shroud of Stars and its quests. The amounts may go down in a later patch, so compare them with your recipe before you buy everything. You also need some linen, wool, silk, mageweave and runecloth for the quest Moonthreading the Needle.
+  auction 14342 x12                    -- Mooncloth
+  auction 14048 x32                    -- Bolt of Runecloth
+
+step Into Mount Hyjal
+  when !zone Mount Hyjal
+  zone Winterspring
+  tip If you have the Summit of Eternity flight path, fly there. If not, the way in is Darkwhisper Gorge in the south of Winterspring, with elites along the road.
+  getfp "Everlook" optional
+  goto 61.1,81.5 "Darkwhisper Gorge"
+  goto 50.5,83.2 "Into Mount Hyjal"
+  zone Mount Hyjal
+  enter "Mount Hyjal" @85.5,73.2
+
+step Noruu: Saturated Power
+  only Druid, Priest, Shaman
+  when has 266151
+  when !turnedin 94859
+  zone Mount Hyjal
+  tip Equip the Twisted Bough of the World Tree. Noruu is upstairs in the tree building next to the inn, at the Summit of Eternity.
+  accept 94859 "Saturated Power" npc 258908
+
+step Seed of the World Tree
+  only Druid, Priest, Shaman
+  when onquest 94859
+  zone Mount Hyjal
+  tip On the bottom of the lake under Nordrassil. Use Aquatic Form, Water Breathing or a Draught of Water Breathing.
+  collect 266217 "Seed of the World Tree" @74.4,36.4
+
+step Noruu: the seed
+  only Druid, Priest, Shaman
+  when onquest 94859
+  zone Mount Hyjal
+  turnin 94859 "Saturated Power" npc 258908
+
+step Noruu: Whispers of Power
+  only Druid, Priest, Shaman
+  when turnedin 94859
+  when !turnedin 94862
+  zone Mount Hyjal
+  accept 94862 "Whispers of Power" npc 258908
+
+step Elaren Stargrove: Whispers of Power
+  only Druid, Priest, Shaman
+  when onquest 94862
+  zone Moonglade
+  tip She sits by a moonwell near the Stormrage Barrow Dens.
+  turnin 94862 "Whispers of Power" npc 258912
+
+step Elaren Stargrove: Communing with Dreamers
+  only Druid, Priest, Shaman
+  when turnedin 94862
+  when !turnedin 94874
+  zone Moonglade
+  accept 94874 "Communing with Dreamers" npc 258912
+
+step The Slumbering Druids
+  only Druid, Priest, Shaman
+  when onquest 94874
+  zone Moonglade
+  tip Enter the largest barrow den. With the staff equipped, use its Commune ability on five Slumbering Druids. Don't talk to them.
+  goto 70.8,56.7 "Barrow den"
+  goto 70.8,54.2 "Druid 1"
+  goto 73.0,49.1 "Druid 2"
+  goto 71.4,50.3 "Druid 3"
+  goto 70.4,48.1 "Druid 4"
+  goto 68.0,57.8 "Druid 5"
+  task "I communed with five druids"
+
+step Zavirax: Communing with Dreamers
+  only Druid, Priest, Shaman
+  when onquest 94874
+  zone Moonglade
+  tip South of the barrow dens.
+  turnin 94874 "Communing with Dreamers" npc 259021 @66.8,64.6
+
+step Zavirax: The Cloud of Darkness
+  only Druid, Priest, Shaman
+  when turnedin 94874
+  when !turnedin 95073
+  zone Moonglade
+  tip Listen to him until he has finished.
+  accept 95073 "The Cloud of Darkness" npc 259021 @66.8,64.6
+  turnin 95073 "The Cloud of Darkness" npc 259021 @66.8,64.6
+
+step Zavirax: Undying Leaves
+  only Druid, Priest, Shaman
+  when turnedin 95073
+  when !turnedin 94915
+  zone Moonglade
+  tip The raid quest. If he doesn't offer it yet, come back after The Book Thief.
+  accept 94915 "Undying Leaves" npc 259021 @66.8,64.6 optional
+  task "I took it, or he doesn't offer it yet"
+
+step Zavirax: Sharing Knowledge
+  only Druid, Priest, Shaman
+  when turnedin 95073
+  when !turnedin 94916
+  zone Moonglade
+  accept 94916 "Sharing Knowledge" npc 259021 @66.8,64.6
+
+step Elaren Stargrove: Sharing Knowledge
+  only Druid, Priest, Shaman
+  when onquest 94916
+  zone Moonglade
+  turnin 94916 "Sharing Knowledge" npc 258912
+
+step Elaren Stargrove: The Bookworm
+  only Druid, Priest, Shaman
+  when turnedin 94916
+  when !turnedin 94922
+  zone Moonglade
+  accept 94922 "The Bookworm" npc 258912
+
+step Umber: The Bookworm
+  only Druid, Priest, Shaman
+  when onquest 94922
+  zone Moonglade
+  tip He walks between the buildings in Nighthaven.
+  turnin 94922 "The Bookworm" npc 11939
+
+step Umber: The Book Thief
+  only Druid, Priest, Shaman
+  when turnedin 94922
+  when !turnedin 95013
+  zone Moonglade
+  accept 95013 "The Book Thief" npc 11939
+
+step The Book Thief
+  only Druid, Priest, Shaman
+  when onquest 95013
+  zone Moonglade
+  tip An imp runs around with the book. Dispel a spore just before the imp runs over it, and it is stunned: green is poison, orange is disease, purple is a curse. Druids can use green and purple, Priests orange, Shamans green and orange. Then loot the book.
+  collect 267307 "Wisp Rituals and You" @44.9,35.6
+
+step Elaren Stargrove: the book
+  only Druid, Priest, Shaman
+  when onquest 95013
+  zone Moonglade
+  turnin 95013 "The Book Thief" npc 258912
+
+step Zavirax: Undying Leaves, again
+  only Druid, Priest, Shaman
+  when turnedin 95013
+  when !onquest 94915
+  when !turnedin 94915
+  zone Moonglade
+  tip Now he should offer the raid quest.
+  accept 94915 "Undying Leaves" npc 259021 @66.8,64.6
+
+step Elaren Stargrove: Make a Deal
+  only Druid, Priest, Shaman
+  when turnedin 95013
+  when !turnedin 95249
+  zone Moonglade
+  tip She gives you her ritual notes and sends you to a trading camp.
+  accept 95249 "Make a Deal" npc 258912
+
+step The trading camp
+  only Druid, Priest, Shaman
+  when onquest 95249
+  zone Redridge Mountains
+  tip The camp belongs to the Azeroth Commerce Authority, in the west of the Redridge Mountains. The person who takes the quest stands with the traders.
+  turnin 95249 "Make a Deal" @10.8,72.4
+
+step The trading camp: Delivering the News
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 100246
+  zone Redridge Mountains
+  tip Take it now, but get the letters before you leave.
+  accept 100246 "Delivering the News" @10.8,72.4
+
+step Nina Surefire: Alchemy letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95366
+  zone Redridge Mountains
+  tip Bring 2 Elixirs of Greater Agility, 3 Draughts of Water Breathing and 5 Major Mana Potions. You get a letter for a crafter with 300 Alchemy. You can trade it, so give it to a friend or guild member.
+  accept 95366 "Prove Your Work: Alchemy" npc 256729 @10.8,72.4
+  turnin 95366 "Prove Your Work: Alchemy" npc 256729 @10.8,72.4
+
+step Stondry Darkhammer: Blacksmithing letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95367
+  zone Redridge Mountains
+  tip Bring 1 Arcanite Rod, 10 Dense Grinding Stones and 1 Big Black Mace. You get a letter for a crafter with 300 Blacksmithing. You can trade it, so give it to a friend or guild member.
+  accept 95367 "Prove Your Work: Blacksmithing" npc 256730
+  turnin 95367 "Prove Your Work: Blacksmithing" npc 256730
+
+step Alynsia: Enchanting letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95368
+  zone Redridge Mountains
+  tip Bring 8 Enchanted Thorium Bars and 8 Enchanted Leather. You get a letter for a crafter with 300 Enchanting. You can trade it, so give it to a friend or guild member.
+  accept 95368 "Prove Your Work: Enchanting" npc 256732
+  turnin 95368 "Prove Your Work: Enchanting" npc 256732
+
+step Fritz Fizzle: Engineering letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95369
+  zone Redridge Mountains
+  tip Bring 1 Salt Shaker, 3 Thorium Tubes and 5 Dense Dynamite. You get a letter for a crafter with 300 Engineering. You can trade it, so give it to a friend or guild member.
+  accept 95369 "Prove Your Work: Engineering" npc 256733
+  turnin 95369 "Prove Your Work: Engineering" npc 256733
+
+step Daniel Stitchsong: Leatherworking letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95370
+  zone Redridge Mountains
+  tip Bring 4 Rugged Armor Kits, 1 Cured Rugged Hide and 1 pair of Nightscape Boots. You get a letter for a crafter with 300 Leatherworking. You can trade it, so give it to a friend or guild member.
+  accept 95370 "Prove Your Work: Leatherworking" npc 256734
+  turnin 95370 "Prove Your Work: Leatherworking" npc 256734
+
+step Mivin Shadowweave: Tailoring letter
+  only Druid, Priest, Shaman
+  when turnedin 95249
+  when !turnedin 95371
+  zone Redridge Mountains
+  tip Bring 10 Bolts of Runecloth, 1 Runecloth Belt and 1 Dreamweave Circlet. You get a letter for a crafter with 300 Tailoring. You can trade it, so give it to a friend or guild member.
+  accept 95371 "Prove Your Work: Tailoring" npc 256735
+  turnin 95371 "Prove Your Work: Tailoring" npc 256735
+
+step Elaren Stargrove: Delivering the News
+  only Druid, Priest, Shaman
+  when onquest 100246
+  zone Moonglade
+  turnin 100246 "Delivering the News" npc 258912
+
+step Elaren Stargrove: Necessary Preparations
+  only Druid, Priest, Shaman
+  when turnedin 100246
+  when !turnedin 95057
+  zone Moonglade
+  tip She needs the cleansed staff and the six vessels.
+  accept 95057 "Necessary Preparations" npc 258912
+
+step Undying Leaves
+  only Druid, Priest, Shaman
+  when onquest 94915
+  zone Mount Hyjal
+  tip Every boss of Hyjal Summit can drop one leaf a week, so this takes several weeks. Tick the box to go on, and come back when you have 25.
+  collect 266436 "Undying Leaf" x25 @89.8,32.7 optional
+  task "I have 25 leaves, or I am going on for now"
+
+step Zavirax: the leaves
+  only Druid, Priest, Shaman
+  when complete 94915
+  zone Moonglade
+  turnin 94915 "Undying Leaves" npc 259021 @66.8,64.6
+
+step The six vessels
+  only Druid, Priest, Shaman
+  when onquest 95057
+  zone Moonglade
+  tip Your six crafters make them. The last part of this guide shows each crafter the way, if they use it too.
+  collect 266144 "Blessed Moonwell Water" optional
+  collect 266145 "Dark Iron Brazier" optional
+  collect 266146 "Wisplight Lantern" optional
+  collect 266147 "Moongazer's Lens" optional
+  collect 266149 "Drums of Glory" optional
+  collect 266150 "Shroud of Stars" optional
+  task "I have all six vessels, or I am going on for now"
+
+step Elaren Stargrove: the ritual
+  only Druid, Priest, Shaman
+  when complete 95057
+  zone Moonglade
+  turnin 95057 "Necessary Preparations" npc 258912
+
+step Taldramir: what comes next
+  only Druid, Priest, Shaman
+  when turnedin 95057
+  zone Moonglade
+  tip When this guide was written, nobody had finished the staff. The game's files point to a solo fight against Archimonde, the ritual with Elaren, and The Wild King once more. Keep the staff with you and follow your quest log.
+  task "I read this"
+
+step Alchemy: the letter
+  when has 268605
+  when !turnedin 95356
+  when skill Alchemy 300
+  zone Ironforge
+  tip Only for the crafter of the Blessed Moonwell Water. Right-click the letter to start the quest.
+  accept 95356 "Letter of Recommendation: Alchemy" item 268605
+
+step Alchemy: Master Mycologist Shurome
+  when onquest 95356
+  zone Felwood
+  tip At the Emerald Sanctuary.
+  turnin 95356 "Letter of Recommendation: Alchemy" npc 259585
+
+step Alchemy: Where the Water Runs Green
+  when turnedin 95356
+  when !turnedin 95035
+  zone Felwood
+  accept 95035 "Where the Water Runs Green" npc 259585
+
+step Alchemy: the corrupted moonwell
+  when onquest 95035
+  zone Felwood
+  tip In Jaedenar. Fill the flask at the moonwell. A level 62 slime appears.
+  goto 35.0,59.0 "Corrupted moonwell"
+  task "The flask is full"
+
+step Alchemy: the flask
+  when onquest 95035
+  zone Felwood
+  turnin 95035 "Where the Water Runs Green" npc 259585
+
+step Alchemy: A Fungus Among Them
+  when turnedin 95035
+  when !turnedin 95087
+  zone Felwood
+  accept 95087 "A Fungus Among Them" npc 259585
+
+step Alchemy: Blackmaw Hold
+  when onquest 95087
+  zone Azshara
+  tip A dungeon for a group of five. The Blackmaw Behemoth drops it.
+  collect 266138 "Peculiar Fungus" @35.0,23.5
+
+step Alchemy: the fungus
+  when onquest 95087
+  zone Felwood
+  tip He gives you the recipe.
+  turnin 95087 "A Fungus Among Them" npc 259585
+
+step Alchemy: a second Peculiar Fungus
+  when turnedin 95087
+  when !has 266144
+  zone Azshara
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266138 "Peculiar Fungus" @35.0,23.5 optional
+  task "I have it, or I already made the Blessed Moonwell Water"
+
+step Alchemy: Blessed Moonwell Water
+  when turnedin 95087
+  when !has 266144
+  zone Azshara
+  tip Craft it at the corrupted moonwell in Jaedenar, in Felwood. Then give it to the owner of the staff.
+  task "I made the Blessed Moonwell Water"
+
+step Blacksmithing: the letter
+  when has 268606
+  when !turnedin 95357
+  when skill Blacksmithing 300
+  zone Ironforge
+  tip Only for the crafter of the Dark Iron Brazier. Right-click the letter to start the quest.
+  accept 95357 "Letter of Recommendation: Blacksmithing" item 268606
+
+step Blacksmithing: Igthar Forgefury
+  when onquest 95357
+  zone Burning Steppes
+  tip Inside Blackrock Mountain, to the right of the Molten Core entrance on the way to Blackrock Depths.
+  turnin 95357 "Letter of Recommendation: Blacksmithing" npc 259901
+
+step Blacksmithing: My Lavaforged Crucible
+  when turnedin 95357
+  when !turnedin 95115
+  zone Burning Steppes
+  accept 95115 "My Lavaforged Crucible" npc 259901
+
+step Blacksmithing: the Slag Pit
+  when onquest 95115
+  zone Searing Gorge
+  tip The quest item lies in the lava of the Slag Pit, in Searing Gorge. The quest may also ask for 20 Dark Iron Bars.
+  task "I have what the quest asks for"
+
+step Blacksmithing: the crucible
+  when onquest 95115
+  zone Burning Steppes
+  turnin 95115 "My Lavaforged Crucible" npc 259901
+
+step Blacksmithing: Rage of Incendius
+  when turnedin 95115
+  when !turnedin 95116
+  zone Burning Steppes
+  accept 95116 "Rage of Incendius" npc 259901
+
+step Blacksmithing: Blackrock Depths
+  when onquest 95116
+  zone Searing Gorge
+  tip A dungeon for a group of five. Lord Incendius drops it.
+  collect 266139 "Incendius' Fury" @26.8,72.6
+
+step Blacksmithing: the fury
+  when onquest 95116
+  zone Burning Steppes
+  turnin 95116 "Rage of Incendius" npc 259901
+
+step Blacksmithing: Paying Respects
+  when turnedin 95116
+  when !turnedin 95117
+  zone Burning Steppes
+  accept 95117 "Paying Respects" npc 259901
+
+step Blacksmithing: Forgewright's Tomb
+  when onquest 95117
+  zone Burning Steppes
+  tip Read Igthar's farewell aloud at Forgewright's Tomb in Blackrock Mountain.
+  task "I read the farewell"
+
+step Blacksmithing: the plans
+  when onquest 95117
+  zone Burning Steppes
+  turnin 95117 "Paying Respects" npc 259901
+
+step Blacksmithing: a second Incendius' Fury
+  when turnedin 95117
+  when !has 266145
+  zone Searing Gorge
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266139 "Incendius' Fury" @26.8,72.6 optional
+  task "I have it, or I already made the Dark Iron Brazier"
+
+step Blacksmithing: Dark Iron Brazier
+  when turnedin 95117
+  when !has 266145
+  zone Searing Gorge
+  tip Craft it at an anvil. Then give it to the owner of the staff.
+  task "I made the Dark Iron Brazier"
+
+step Enchanting: the letter
+  when has 268607
+  when !turnedin 95358
+  when skill Enchanting 300
+  zone Ironforge
+  tip Only for the crafter of the Wisplight Lantern. Right-click the letter to start the quest.
+  accept 95358 "Letter of Recommendation: Enchanting" item 268607
+
+step Enchanting: Naia Moonsong
+  when onquest 95358
+  zone Winterspring
+  tip Near the Hidden Grove, in the north of Winterspring.
+  turnin 95358 "Letter of Recommendation: Enchanting" npc 259908
+
+step Enchanting: The Hidden Grove
+  when turnedin 95358
+  when !turnedin 95153
+  zone Winterspring
+  tip Do what she asks in the grove, then talk to her again.
+  accept 95153 "The Hidden Grove" npc 259908
+  turnin 95153 "The Hidden Grove" npc 259908
+
+step Enchanting: A Moonlit Lantern
+  when turnedin 95153
+  when !turnedin 95157
+  zone Winterspring
+  tip Give her 4 Illusion Dust for her lantern when she asks. Light it in the Hidden Grove, on the left side of the big tree.
+  accept 95157 "A Moonlit Lantern" npc 259908
+  turnin 95157 "A Moonlit Lantern" npc 259908
+
+step Enchanting: The Unhidden Grove
+  when turnedin 95157
+  when !turnedin 95159
+  zone Winterspring
+  tip Do what she asks in the grove, then talk to her again.
+  accept 95159 "The Unhidden Grove" npc 259908
+  turnin 95159 "The Unhidden Grove" npc 259908
+
+step Enchanting: A Ritual Candle
+  when turnedin 95159
+  when !turnedin 95160
+  zone Winterspring
+  accept 95160 "A Ritual Candle" npc 259908
+
+step Enchanting: Scholomance
+  when onquest 95160
+  zone Western Plaguelands
+  tip A dungeon for a group of five. Jandice Barov drops it.
+  collect 266140 "Scholomance Ritual Candle" @69.7,73.2
+
+step Enchanting: the candle
+  when onquest 95160
+  zone Winterspring
+  tip She gives you the formula.
+  turnin 95160 "A Ritual Candle" npc 259908
+
+step Enchanting: a second Scholomance Ritual Candle
+  when turnedin 95160
+  when !has 266146
+  zone Western Plaguelands
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266140 "Scholomance Ritual Candle" @69.7,73.2 optional
+  task "I have it, or I already made the Wisplight Lantern"
+
+step Enchanting: Wisplight Lantern
+  when turnedin 95160
+  when !has 266146
+  zone Western Plaguelands
+  tip Craft it at the Sacred Moonstone in the Hidden Grove. Bring Naia 4 more Illusion Dust for a lantern and light it at the big tree, and the stone appears. Then give it to the owner of the staff.
+  task "I made the Wisplight Lantern"
+
+step Engineering: the letter
+  when has 268608
+  when !turnedin 95359
+  when skill Engineering 300
+  zone Ironforge
+  tip Only for the crafter of the Moongazer's Lens. Right-click the letter to start the quest.
+  accept 95359 "Letter of Recommendation: Engineering" item 268608
+
+step Engineering: Kaylaena Springwhisper
+  when onquest 95359
+  zone Mount Hyjal
+  tip In the Tainted Foothills.
+  turnin 95359 "Letter of Recommendation: Engineering" npc 249235
+
+step Engineering: Hyjal Triangulation
+  when turnedin 95359
+  when !turnedin 95185
+  zone Mount Hyjal
+  accept 95185 "Hyjal Triangulation" npc 249235
+
+step Engineering: three measuring points
+  when onquest 95185
+  zone Mount Hyjal
+  tip Use her device at the entrance to Mount Hyjal, on the bridge at Nordrassil that faces Archimonde's skeleton, and at the point of the arrow.
+  goto 45.4,79.1 "Third point"
+  task "I used the device at all three points"
+
+step Engineering: the measurements
+  when onquest 95185
+  zone Mount Hyjal
+  turnin 95185 "Hyjal Triangulation" npc 249235
+
+step Engineering: My Friend in Un'Goro
+  when turnedin 95185
+  when !turnedin 95186
+  zone Mount Hyjal
+  accept 95186 "My Friend in Un'Goro" npc 249235
+
+step Engineering: J.D. Collie
+  when onquest 95186
+  zone Un'Goro Crater
+  tip Kaylaena's teleporter brings you there. J.D. Collie is in the cave at Marshal's Refuge.
+  turnin 95186 "My Friend in Un'Goro" npc 9117
+
+step Engineering: Radiant Power Crystals
+  when turnedin 95186
+  when !turnedin 95188
+  zone Un'Goro Crater
+  accept 95188 "Radiant Power Crystals" npc 9117
+
+step Engineering: The Shaper's Terrace
+  when onquest 95188
+  zone Un'Goro Crater
+  tip A dungeon for a group of five. Nanaya drops it.
+  collect 266141 "Radiant Power Crystal" @48.2,5.5
+
+step Engineering: the crystal
+  when onquest 95188
+  zone Un'Goro Crater
+  turnin 95188 "Radiant Power Crystals" npc 9117
+
+step Engineering: Unfinished Research
+  when turnedin 95188
+  when !turnedin 95202
+  zone Un'Goro Crater
+  accept 95202 "Unfinished Research" npc 9117
+
+step Engineering: the pylons
+  when onquest 95202
+  zone Un'Goro Crater
+  tip Put a Blue Power Crystal in the northern pylon, a Red one in the eastern and a Yellow one in the western. You find the crystals all over the crater.
+  collect 11184 optional               -- Blue Power Crystal
+  collect 11186 optional               -- Red Power Crystal
+  collect 11188 optional               -- Yellow Power Crystal
+  task "All three pylons are lit"
+
+step Engineering: the pylons are lit
+  when onquest 95202
+  zone Un'Goro Crater
+  turnin 95202 "Unfinished Research" npc 9117
+
+step Engineering: Nip It in the Bud
+  when turnedin 95202
+  when !turnedin 95354
+  zone Un'Goro Crater
+  accept 95354 "Nip It in the Bud" npc 9117
+
+step Engineering: the silithid hive
+  when onquest 95354
+  zone Un'Goro Crater
+  tip In the south of the crater, a crystal has come up in the hive. Build the bomb from 3 Fused Wiring, 1 Thorium Tube and 6 Dense Blasting Powder, and use it there.
+  task "The crystal is destroyed"
+
+step Engineering: the crystal is gone
+  when onquest 95354
+  zone Un'Goro Crater
+  turnin 95354 "Nip It in the Bud" npc 9117
+
+step Engineering: Hyjal Homebound
+  when turnedin 95354
+  when !turnedin 95246
+  zone Un'Goro Crater
+  accept 95246 "Hyjal Homebound" npc 9117
+
+step Engineering: the schematic
+  when onquest 95246
+  zone Mount Hyjal
+  tip You can use the teleporter again.
+  turnin 95246 "Hyjal Homebound" npc 249235
+
+step Engineering: a second Radiant Power Crystal
+  when turnedin 95246
+  when !has 266147
+  zone Un'Goro Crater
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266141 "Radiant Power Crystal" @48.2,5.5 optional
+  task "I have it, or I already made the Moongazer's Lens"
+
+step Engineering: Moongazer's Lens
+  when turnedin 95246
+  when !has 266147
+  zone Un'Goro Crater
+  tip You can craft it anywhere. Then give it to the owner of the staff.
+  task "I made the Moongazer's Lens"
+
+step Leatherworking: the letter
+  when has 268609
+  when !turnedin 95360
+  when skill Leatherworking 300
+  zone Ironforge
+  tip Only for the crafter of the Drums of Glory. Right-click the letter to start the quest.
+  accept 95360 "Letter of Recommendation: Leatherworking" item 268609
+
+step Leatherworking: Or'kug
+  when onquest 95360
+  zone Burning Steppes
+  tip Under the bridge to Blackrock Mountain.
+  turnin 95360 "Letter of Recommendation: Leatherworking" npc 259909
+
+step Leatherworking: Grubbub's Grub, Bub
+  when turnedin 95360
+  when !turnedin 95332
+  zone Burning Steppes
+  accept 95332 "Grubbub's Grub, Bub" npc 259909
+
+step Leatherworking: Grubbub
+  when onquest 95332
+  zone Burning Steppes
+  tip In the eastern tower of the Pillar of Ash. Kill him and take his food. The chain also asks for 5 Bundles of Steppe Lumber, which you gather in the Burning Steppes.
+  kill 260466                          -- Grubbub
+  task "I have what the quest asks for"
+
+step Leatherworking: the food
+  when onquest 95332
+  zone Burning Steppes
+  turnin 95332 "Grubbub's Grub, Bub" npc 259909
+
+step Leatherworking: Smoldering Hide of the Beast
+  when turnedin 95332
+  when !turnedin 95333
+  zone Burning Steppes
+  accept 95333 "Smoldering Hide of the Beast" npc 259909
+
+step Leatherworking: Upper Blackrock Spire
+  when onquest 95333
+  zone Burning Steppes
+  tip A dungeon for a group of ten. The Beast drops it.
+  collect 266142 "Smoldering Hide of the Beast" @32.9,25.3
+
+step Leatherworking: the hide
+  when onquest 95333
+  zone Burning Steppes
+  turnin 95333 "Smoldering Hide of the Beast" npc 259909
+
+step Leatherworking: Find my Brother
+  when turnedin 95333
+  when !turnedin 95337
+  zone Burning Steppes
+  accept 95337 "Find my Brother" npc 259909
+
+step Leatherworking: Om'kug
+  when onquest 95337
+  zone Burning Steppes
+  tip Or'kug's brother, in Blackrock Mountain. If he or Or'kug has one more quest after this, do it too: one of them gives you the pattern.
+  turnin 95337 "Find my Brother" npc 260481
+
+step Leatherworking: the pattern
+  when turnedin 95337
+  when !has 266149
+  zone Burning Steppes
+  tip The sources list one more quest here without a name. Take it if Om'kug or Or'kug offers it.
+  task "I have the pattern"
+
+step Leatherworking: a second Smoldering Hide of the Beast
+  when turnedin 95337
+  when !has 266149
+  zone Burning Steppes
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266142 "Smoldering Hide of the Beast" @32.9,25.3 optional
+  task "I have it, or I already made the Drums of Glory"
+
+step Leatherworking: Drums of Glory
+  when turnedin 95337
+  when !has 266149
+  zone Burning Steppes
+  tip You can craft it anywhere. Then give it to the owner of the staff.
+  task "I made the Drums of Glory"
+
+step Tailoring: the letter
+  when has 268610
+  when !turnedin 95361
+  when skill Tailoring 300
+  zone Ironforge
+  tip Only for the crafter of the Shroud of Stars. Right-click the letter to start the quest.
+  accept 95361 "Letter of Recommendation: Tailoring" item 268610
+
+step Tailoring: Geenia Sunshadow
+  when onquest 95361
+  zone Moonglade
+  tip In Nighthaven.
+  turnin 95361 "Letter of Recommendation: Tailoring" npc 4184
+
+step Tailoring: Hexxed Cloth
+  when turnedin 95361
+  when !turnedin 95374
+  zone Moonglade
+  accept 95374 "Hexxed Cloth" npc 4184
+
+step Tailoring: Sunken Temple
+  when onquest 95374
+  zone Swamp of Sorrows
+  tip A dungeon for a group of five. Jammal'an the Prophet drops it.
+  collect 266143 "Hexxed Cloth" @69.9,53.5
+
+step Tailoring: the cloth
+  when onquest 95374
+  zone Moonglade
+  turnin 95374 "Hexxed Cloth" npc 4184
+
+step Tailoring: Moonthreading the Needle
+  when turnedin 95374
+  when !turnedin 95376
+  zone Moonglade
+  accept 95376 "Moonthreading the Needle" npc 4184
+
+step Tailoring: the moonthread
+  when onquest 95376
+  zone Moonglade
+  tip Stand next to a moonwell and use her needle to make five Moonthread from each kind of cloth: linen, wool, silk, mageweave and runecloth. Then weave them into a spool.
+  task "All the threads are done"
+
+step Tailoring: the pattern
+  when onquest 95376
+  zone Moonglade
+  turnin 95376 "Moonthreading the Needle" npc 4184
+
+step Tailoring: a second Hexxed Cloth
+  when turnedin 95376
+  when !has 266150
+  zone Swamp of Sorrows
+  tip The recipe needs one more, so do the dungeon again.
+  collect 266143 "Hexxed Cloth" @69.9,53.5 optional
+  task "I have it, or I already made the Shroud of Stars"
+
+step Tailoring: Shroud of Stars
+  when turnedin 95376
+  when !has 266150
+  zone Swamp of Sorrows
+  tip You can craft it anywhere. Then give it to the owner of the staff.
+  task "I made the Shroud of Stars"
