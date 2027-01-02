@@ -199,16 +199,16 @@ step Ironforge: fifteen gifts
   when !has 22132
   when !has 22262
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22288 "Case of Homebrew" anywhere -- five of Dwarven Homebrew, from townsfolk
-  collect 22287 "Parcel of Cards" anywhere -- five of Ironforge Guard's Card, from guards
-  collect 22286 "Ironforge Pledge Collection" anywhere -- five of Pledge of Loyalty: Ironforge
+  collect 22288 "Case of Homebrew" x1 anywhere -- five of Dwarven Homebrew, from townsfolk
+  collect 22287 "Parcel of Cards" x1 anywhere -- five of Ironforge Guard's Card, from guards
+  collect 22286 "Ironforge Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Ironforge
 
 step Ironforge: combine the bundles
   only Alliance
   zone Ironforge
   when !has 22262
   tip Gives +30 Stamina for an hour.
-  collect 22132 "Ironforge Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22132 "Ironforge Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Darnassus: fifteen gifts
   only Alliance
@@ -216,16 +216,16 @@ step Darnassus: fifteen gifts
   when !has 22133
   when !has 22262
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22291 "Box of Woodcrafts" anywhere -- five of Handmade Woodcraft, from townsfolk
-  collect 22289 "Stack of Cards" anywhere -- five of Sentinel's Card, from guards
-  collect 22290 "Darnassus Pledge Collection" anywhere -- five of Pledge of Loyalty: Darnassus
+  collect 22291 "Box of Woodcrafts" x1 anywhere -- five of Handmade Woodcraft, from townsfolk
+  collect 22289 "Stack of Cards" x1 anywhere -- five of Sentinel's Card, from guards
+  collect 22290 "Darnassus Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Darnassus
 
 step Darnassus: combine the bundles
   only Alliance
   zone Darnassus
   when !has 22262
   tip Gives +30 Agility for an hour.
-  collect 22133 "Darnassus Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22133 "Darnassus Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Stormwind: fifteen gifts
   only Alliance
@@ -233,25 +233,26 @@ step Stormwind: fifteen gifts
   when !has 22131
   when !has 22262
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22283 "Sack of Homemade Bread" anywhere -- five of Homemade Bread, from townsfolk
-  collect 22284 "Bundle of Cards" anywhere -- five of Stormwind Guard's Card, from guards
-  collect 22285 "Stormwind Pledge Collection" anywhere -- five of Pledge of Loyalty: Stormwind
+  collect 22283 "Sack of Homemade Bread" x1 anywhere -- five of Homemade Bread, from townsfolk
+  collect 22284 "Bundle of Cards" x1 anywhere -- five of Stormwind Guard's Card, from guards
+  collect 22285 "Stormwind Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Stormwind
 
 step Stormwind: combine the bundles
   only Alliance
   zone Stormwind City
   when !has 22262
   tip Gives +30 Intellect for an hour.
-  collect 22131 "Stormwind Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22131 "Stormwind Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Alliance Gift Collection
   only Alliance
   zone Stormwind City
-  collect 22262 "Alliance Gift Collection" anywhere -- right-click one of the three city collections
+  collect 22262 "Alliance Gift Collection" x1 anywhere -- right-click one of the three city collections
 
 step Kwee Q. Peddlefeet
   only Alliance
   zone Stormwind City
+  when has 22262
   tip Your gift is a vote for the leader he floats beside. He is next to every city's leader, so take it to another city to vote there instead.
   turnin 8993 "Gift Giving" direct npc 16075 @80.6,37.9
 
@@ -261,16 +262,16 @@ step Undercity: fifteen gifts
   when !has 22134
   when !has 22263
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22298 "Book of Romantic Poems" anywhere -- five of Romantic Poem, from townsfolk
-  collect 22299 "Sheaf of Cards" anywhere -- five of Guardian's Moldy Card, from guards
-  collect 22300 "Undercity Pledge Collection" anywhere -- five of Pledge of Loyalty: Undercity
+  collect 22298 "Book of Romantic Poems" x1 anywhere -- five of Romantic Poem, from townsfolk
+  collect 22299 "Sheaf of Cards" x1 anywhere -- five of Guardian's Moldy Card, from guards
+  collect 22300 "Undercity Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Undercity
 
 step Undercity: combine the bundles
   only Horde
   zone Undercity
   when !has 22263
   tip Gives +30 Intellect for an hour.
-  collect 22134 "Undercity Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22134 "Undercity Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Orgrimmar: fifteen gifts
   only Horde
@@ -278,16 +279,16 @@ step Orgrimmar: fifteen gifts
   when !has 22136
   when !has 22263
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22292 "Box of Fresh Pies" anywhere -- five of Freshly Baked Pie, from townsfolk
-  collect 22293 "Package of Cards" anywhere -- five of Grunt's Card, from guards
-  collect 22294 "Orgrimmar Pledge Collection" anywhere -- five of Pledge of Loyalty: Orgrimmar
+  collect 22292 "Box of Fresh Pies" x1 anywhere -- five of Freshly Baked Pie, from townsfolk
+  collect 22293 "Package of Cards" x1 anywhere -- five of Grunt's Card, from guards
+  collect 22294 "Orgrimmar Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Orgrimmar
 
 step Orgrimmar: combine the bundles
   only Horde
   zone Orgrimmar
   when !has 22263
   tip Gives +30 Agility for an hour.
-  collect 22136 "Orgrimmar Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22136 "Orgrimmar Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Thunder Bluff: fifteen gifts
   only Horde
@@ -295,24 +296,25 @@ step Thunder Bluff: fifteen gifts
   when !has 22135
   when !has 22263
   tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
-  collect 22296 "Basket of Flowers" anywhere -- five of Freshly Picked Flowers, from townsfolk
-  collect 22295 "Satchel of Cards" anywhere -- five of Bluffwatcher's Card, from guards
-  collect 22297 "Thunder Bluff Pledge Collection" anywhere -- five of Pledge of Loyalty: Thunder Bluff
+  collect 22296 "Basket of Flowers" x1 anywhere -- five of Freshly Picked Flowers, from townsfolk
+  collect 22295 "Satchel of Cards" x1 anywhere -- five of Bluffwatcher's Card, from guards
+  collect 22297 "Thunder Bluff Pledge Collection" x1 anywhere -- five of Pledge of Loyalty: Thunder Bluff
 
 step Thunder Bluff: combine the bundles
   only Horde
   zone Thunder Bluff
   when !has 22263
   tip Gives +30 Stamina for an hour.
-  collect 22135 "Thunder Bluff Gift Collection" anywhere -- right-click one of the three bundles
+  collect 22135 "Thunder Bluff Gift Collection" x1 anywhere -- right-click one of the three bundles
 
 step Horde Gift Collection
   only Horde
   zone Thunder Bluff
-  collect 22263 "Horde Gift Collection" anywhere -- right-click one of the three city collections
+  collect 22263 "Horde Gift Collection" x1 anywhere -- right-click one of the three city collections
 
 step Kwee Q. Peddlefeet
   only Horde
   zone Thunder Bluff
+  when has 22263
   tip Your gift is a vote for the leader he floats beside. He is next to every city's leader, so take it to another city to vote there instead.
   turnin 8981 "Gift Giving" direct npc 16075 @60.9,50.3
