@@ -1,6 +1,5 @@
-guide winter-veil/love-is-in-the-air-alliance
-title Love is in the Air (Alliance)
-faction Alliance
+guide winter-veil/love-is-in-the-air
+title Love is in the Air
 levels 1-60
 zone Stormwind City
 category Events
@@ -24,22 +23,37 @@ step Check your level and the time left
   note "The last stop is in the hills above Hillsbrad Foothills, where most enemies are level 20 to 40. Below level 30, keep to the road or bring a friend."
   task "Check your level and the time left, then tick this"
 
-# ---- Shopping: nothing here comes from the Auction House, so it is one innkeeper
+# ---- Shopping: nothing here comes from the Auction House, so it is one innkeeper for each faction
 
 step Innkeeper Allison: perfume, cologne and Love Tokens
+  only Alliance
+  zone Stormwind City
   when !turnedin 9024
   tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each, and used ones count. For the gift hunt at the end, buy about 60 more Love Tokens; every city's innkeeper sells them.
   buy 21829 "Perfume Bottle" npc 6740
   buy 21833 "Cologne Bottle" npc 6740
   buy 21815 "Love Token" x10 npc 6740
 
-# ---- The quest chain
+step Innkeeper Norman: perfume, cologne and Love Tokens
+  only Horde
+  zone Undercity
+  when !turnedin 8979
+  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each, and used ones count. For the gift hunt at the end, buy about 60 more Love Tokens; every city's innkeeper sells them.
+  buy 21829 "Perfume Bottle" npc 6741
+  buy 21833 "Cologne Bottle" npc 6741
+  buy 21815 "Love Token" x10 npc 6741
+
+# ---- The quest chain: Alliance
 
 step Aristan Mottar
+  only Alliance
+  zone Stormwind City
   tip He stands outside the bank. Colara Dean beside him only takes love letters, which pay nothing.
   accept 8903 npc 16105
 
 step A card from a guard
+  only Alliance
+  zone Stormwind City
   when onquest 8903
   tip Wear Perfume for male guards and Cologne for female ones, then give a Love Token to a guard with a heart overhead. Open the gift: the card comes by chance, so try several guards. The keep has plenty.
   use 21829 "Perfume Bottle" anywhere optional
@@ -47,47 +61,123 @@ step A card from a guard
   collect 22143 "Stormwind Guard's Card" quest 8903.1 @80.6,37.9
 
 step Aristan Mottar: the card
+  only Alliance
+  zone Stormwind City
   turnin 8903 npc 16105
 
 step Aristan Mottar: a hunch
+  only Alliance
+  zone Stormwind City
   accept 9024 npc 16105
 
 step Morgan Pestle
+  only Alliance
+  zone Stormwind City
   tip He keeps one Perfume Bottle and one Cologne Bottle, used or new.
   turnin 9024 npc 279
   accept 9025 npc 279
 
 step Aristan Mottar: the proof
+  only Alliance
+  zone Stormwind City
   tip Pays a Box of Chocolates and a Handful of Rose Petals.
   turnin 9025 npc 16105
   accept 9026 npc 16105
 
 step Innkeeper Allison: the supplier
+  only Alliance
+  zone Stormwind City
   turnin 9026 npc 6740
   accept 9027 npc 6740
 
 step Evert Sorisam
+  only Alliance
+  zone Stormwind City
   tip He is in The Finest Thread, the tailor along the Canals.
   turnin 9027 npc 16106
   accept 9028 npc 16106
 
+# ---- The quest chain: Horde
+
+# Dearest Elenia (8900, 8901, 8902) and Dangerous Love (8904) close each other in the data, and
+# either one opens Fenstad's Hunch: a player who delivered a letter goes straight on to it.
+
+step Fenstad Argyle
+  only Horde
+  zone Undercity
+  when !turnedin 8900
+  when !turnedin 8901
+  when !turnedin 8902
+  tip He stands near the bank. Already delivered a love letter to Elenia Haydon? Then he skips this quest.
+  accept 8904 npc 16108
+
+step A card from a Guardian
+  only Horde
+  zone Undercity
+  when onquest 8904
+  tip Wear Perfume or Cologne, then give a Love Token to an Undercity Guardian with a heart overhead. Open the gift: the card comes by chance, so try several Guardians.
+  use 21829 "Perfume Bottle" anywhere optional
+  use 21833 "Cologne Bottle" anywhere optional
+  collect 22145 "Guardian's Moldy Card" quest 8904.1 @66.7,44.7
+
+step Fenstad Argyle: the card
+  only Horde
+  zone Undercity
+  when onquest 8904
+  turnin 8904 npc 16108
+
+step Fenstad Argyle: a hunch
+  only Horde
+  zone Undercity
+  accept 8979 npc 16108
+
+step Apothecary Zinge
+  only Horde
+  zone Undercity
+  tip He keeps one Perfume Bottle and one Cologne Bottle, used or new.
+  turnin 8979 npc 5204
+  accept 8980 npc 5204
+
+step Fenstad Argyle: the proof
+  only Horde
+  zone Undercity
+  tip Pays a Box of Chocolates and a Handful of Rose Petals.
+  turnin 8980 npc 16108
+  accept 8982 npc 16108
+
+step Innkeeper Norman: the supplier
+  only Horde
+  zone Undercity
+  turnin 8982 npc 6741
+  accept 8983 npc 6741
+
+step Mara Rennick
+  only Horde
+  zone Undercity
+  tip She is at the tailor's shop in the Magic Quarter.
+  turnin 8983 npc 16109
+  accept 8984 npc 16109
+
+# ---- Both factions: the source, and the outfit
+
 step The path to Ravenholdt
   zone Hillsbrad Foothills
-  when onquest 9028
+  when onquest 9028,8984
   tip The path starts in the hills north of Durnholde Keep and climbs through a tunnel to Ravenholdt Manor.
   goto 75,24 "The foot of the path" era
   goto 77,18 "The tunnel" era
 
 step Behind Ravenholdt Manor
   zone Hillsbrad Foothills
-  when onquest 9028
+  when onquest 9028,8984
   tip Do not go into the manor. Keep right of it, past the archery range, then turn left where the ground drops.
   goto 84,25 "The slope behind the manor" era
 
 step Apothecary Staffron Lerent
   zone Alterac Mountains
   tip He stands by a small pond at the end of the slope.
-  turnin 9028 npc 16107
+  turnin 9028 npc 16107 only Alliance
+  turnin 8984 npc 16107 only Horde
 
 step Fragrant Cauldron: your outfit
   zone Alterac Mountains
@@ -104,6 +194,7 @@ step The gift hunt (optional)
   task "Tick this to start the gift hunt, or stop here"
 
 step Ironforge: fifteen gifts
+  only Alliance
   zone Ironforge
   when !has 22132
   when !has 22262
@@ -113,12 +204,14 @@ step Ironforge: fifteen gifts
   collect 22286 "Ironforge Pledge Collection" anywhere -- five of Pledge of Loyalty: Ironforge
 
 step Ironforge: combine the bundles
+  only Alliance
   zone Ironforge
   when !has 22262
   tip Gives +30 Stamina for an hour.
   collect 22132 "Ironforge Gift Collection" anywhere -- right-click one of the three bundles
 
 step Darnassus: fifteen gifts
+  only Alliance
   zone Darnassus
   when !has 22133
   when !has 22262
@@ -128,12 +221,14 @@ step Darnassus: fifteen gifts
   collect 22290 "Darnassus Pledge Collection" anywhere -- five of Pledge of Loyalty: Darnassus
 
 step Darnassus: combine the bundles
+  only Alliance
   zone Darnassus
   when !has 22262
   tip Gives +30 Agility for an hour.
   collect 22133 "Darnassus Gift Collection" anywhere -- right-click one of the three bundles
 
 step Stormwind: fifteen gifts
+  only Alliance
   zone Stormwind City
   when !has 22131
   when !has 22262
@@ -143,16 +238,81 @@ step Stormwind: fifteen gifts
   collect 22285 "Stormwind Pledge Collection" anywhere -- five of Pledge of Loyalty: Stormwind
 
 step Stormwind: combine the bundles
+  only Alliance
   zone Stormwind City
   when !has 22262
   tip Gives +30 Intellect for an hour.
   collect 22131 "Stormwind Gift Collection" anywhere -- right-click one of the three bundles
 
 step Alliance Gift Collection
+  only Alliance
   zone Stormwind City
   collect 22262 "Alliance Gift Collection" anywhere -- right-click one of the three city collections
 
 step Kwee Q. Peddlefeet
+  only Alliance
   zone Stormwind City
   tip Your gift is a vote for the leader he floats beside. He is next to every city's leader, so take it to another city to vote there instead.
   turnin 8993 "Gift Giving" direct npc 16075 @80.6,37.9
+
+step Undercity: fifteen gifts
+  only Horde
+  zone Undercity
+  when !has 22134
+  when !has 22263
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22298 "Book of Romantic Poems" anywhere -- five of Romantic Poem, from townsfolk
+  collect 22299 "Sheaf of Cards" anywhere -- five of Guardian's Moldy Card, from guards
+  collect 22300 "Undercity Pledge Collection" anywhere -- five of Pledge of Loyalty: Undercity
+
+step Undercity: combine the bundles
+  only Horde
+  zone Undercity
+  when !has 22263
+  tip Gives +30 Intellect for an hour.
+  collect 22134 "Undercity Gift Collection" anywhere -- right-click one of the three bundles
+
+step Orgrimmar: fifteen gifts
+  only Horde
+  zone Orgrimmar
+  when !has 22136
+  when !has 22263
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22292 "Box of Fresh Pies" anywhere -- five of Freshly Baked Pie, from townsfolk
+  collect 22293 "Package of Cards" anywhere -- five of Grunt's Card, from guards
+  collect 22294 "Orgrimmar Pledge Collection" anywhere -- five of Pledge of Loyalty: Orgrimmar
+
+step Orgrimmar: combine the bundles
+  only Horde
+  zone Orgrimmar
+  when !has 22263
+  tip Gives +30 Agility for an hour.
+  collect 22136 "Orgrimmar Gift Collection" anywhere -- right-click one of the three bundles
+
+step Thunder Bluff: fifteen gifts
+  only Horde
+  zone Thunder Bluff
+  when !has 22135
+  when !has 22263
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22296 "Basket of Flowers" anywhere -- five of Freshly Picked Flowers, from townsfolk
+  collect 22295 "Satchel of Cards" anywhere -- five of Bluffwatcher's Card, from guards
+  collect 22297 "Thunder Bluff Pledge Collection" anywhere -- five of Pledge of Loyalty: Thunder Bluff
+
+step Thunder Bluff: combine the bundles
+  only Horde
+  zone Thunder Bluff
+  when !has 22263
+  tip Gives +30 Stamina for an hour.
+  collect 22135 "Thunder Bluff Gift Collection" anywhere -- right-click one of the three bundles
+
+step Horde Gift Collection
+  only Horde
+  zone Thunder Bluff
+  collect 22263 "Horde Gift Collection" anywhere -- right-click one of the three city collections
+
+step Kwee Q. Peddlefeet
+  only Horde
+  zone Thunder Bluff
+  tip Your gift is a vote for the leader he floats beside. He is next to every city's leader, so take it to another city to vote there instead.
+  turnin 8981 "Gift Giving" direct npc 16075 @60.9,50.3
