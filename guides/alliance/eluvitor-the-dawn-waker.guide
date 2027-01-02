@@ -1,0 +1,448 @@
+guide winter-veil/alliance/eluvitor-the-dawn-waker
+title Eluvi'tor, the Dawn Waker
+category Dungeons
+folder Alliance · Secrets
+faction Alliance
+levels 60-60
+zone Zephras Isle
+coords live
+keywords Eluvi'tor, Eluvi'ana, Dawn Waker, Night Dancer, secret, puzzle, Ancient Hilt, Ancient Heirloom, Zephras Isle, Altairus, Shen'dorei Wisp, Befouled Water Globe, Star of Elune, Abyssal Mote, Tears of Anguish, Libram of Binding, Prince Tortheldrin
+reward item 284042 "Eluvi'tor"
+reward item 282291 "Shen'dorei Wisp"
+why The hidden sword of Zephras Isle and its wisp: torch, hilt, globe, riddle and the dragon's breath, step by step.
+
+# SHARED GUIDE: the same text belongs in the packs dungeon-quests and winter-veil (Polestar - World Events). Only the first line differs. Change both together.
+# First solved on 2026-12-10. Everyone who wants the sword does every step; only Quel'Serrar is borrowed.
+# Sources: https://conquestcapped.com/guides/wow-forever/wow-forever-dawn-waker-secret/ (updated 2026-12-30)
+#          https://wow.gg/guides/wow-forever-eluvitor-dawn-waker (item and NPC numbers)
+#          https://kami-labs.fr/en/wow-forever/dawn-waker-wow-forever-eluvitor/ , https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-eluvitor-dawn-waker-secret-guide/
+#          https://expcarry.com/wow-forever-dawn-waker-secret , https://warcraft.wiki.gg/wiki/Eluvi%27tor
+#          Polestar's forever-db (positions, the chain 2783 or 2784 to 3510)
+# The sources disagree: what the prince asks for (Conquest Capped, the newest, says nothing; older ones say Honored or a worn Royal Seal), and if the chest needs all of 3510 or only part of the chain. Not tested in game.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 60 and a raid group for the end of this secret, and some parts on the way need a small group. The sword itself can be worn from level 55. The guide goes on by itself once you reach level 60.
+  level 60
+
+step Auction House: the Arcanum of Binding
+  when !has 284042
+  when !has 282707
+  when !has 283387
+  when !turnedin 98685
+  zone Stormwind City
+  tip For the enchant on the hilt, late in the secret. The libram also drops from the arcane enemies in Dire Maul.
+  auction 282712 x1                    -- Libram of Binding
+  auction 18335 x1                     -- Pristine Black Diamond
+  auction 14344 x2                     -- Large Brilliant Shard
+  auction 12363 x1                     -- Arcane Crystal
+
+step Auction House: water breathing
+  when !has 284042
+  when !has 282547
+  when !has 282699
+  zone Stormwind City
+  tip For a chest at the bottom of the sea. Druids, Shamans and Warlocks have their own ways to stay under water.
+  auction 5996 x1 optional             -- Draught of Water Breathing
+  task "I have a way to breathe under water"
+
+step The Night Watchman's Torch
+  when !has 284042
+  when !has 280612
+  when !has 282315
+  zone Duskwood
+  tip Look for a dead Night Watch Guard. He lies in one of several places: the arrow shows one, and others are near Raven Hill and south of the Twilight Grove. Some players say he only shows up at night. Take his quest and hand it in to him at once.
+  accept 99267 npc 271866 @21.8,72.6 optional
+  turnin 99267 npc 271866 @21.8,72.6 optional
+  collect 280612 @21.8,72.6            -- Night Watchman's Torch
+
+step To Zephras Isle
+  when !has 284042
+  when !has 276188
+  when !zone Zephras Isle
+  zone Zephras Isle
+  tip Airships fly there from Dalaran, north of the Alterac Mountains, and from Skywatcher Plateau in Mulgore. Every race can go.
+  enter "Zephras Isle" @41.7,23.4
+
+step Coming of Age: the ring for Skyborne
+  when !has 284042
+  only Skyborne
+  when !has 264908
+  when !turnedin 92460
+  zone Zephras Isle
+  tip The first quest of every Skyborne gives the ring. Ailee stands by the path in Thendal Village, Rorian at the village centre. If you did it and lost the ring, the next step has another one.
+  accept 92460 npc 251362 optional
+  turnin 92460 npc 251361 optional
+  task "I have the ring, or I did this quest before"
+
+step The Ancient Heirloom
+  when !has 284042
+  when !has 264908
+  zone Zephras Isle
+  tip The ring lies on the top floor of a building in Thendal Village. Keep it until the end: you wear it to see things that others cannot.
+  collect 264908 @41.7,23.4            -- Ancient Heirloom
+
+step The Ancient Hilt
+  when !has 284042
+  when !turnedin 93161
+  zone Zephras Isle
+  tip In the ruins of Ban'aethal. Light the torch at the back of the ruins to see the hilt, then take it. The torch burns for 5 minutes and goes out when you fight or swim. The dragon Altairus, a world boss, sleeps close by. If he attacks, run away, wait until he sleeps again and come back.
+  use 280612 @58.2,24.0 optional       -- Night Watchman's Torch
+  accept 93161 object 676059 @58.2,24.0
+
+step Ealaane Nimbuswalker: the hilt
+  when !has 284042
+  when onquest 93161
+  zone Zephras Isle
+  tip She lets you keep the hilt.
+  turnin 93161 npc 259012
+
+step The Ancient Skyborne Blade
+  when !has 284042
+  when !has 264501
+  when !has 276188
+  when !turnedin 97029
+  zone Zephras Isle
+  tip An old sword sticks in the ground in one of five places. Ride from one to the next until you find it.
+  goto 47.6,71.9 "Sword, place 1" optional
+  goto 48.9,72.7 "Sword, place 2" optional
+  goto 59.9,82.2 "Sword, place 3" optional
+  goto 66.2,43.2 "Sword, place 4" optional
+  goto 50.5,44.4 "Sword, place 5" optional
+  collect 264501 @47.6,71.9            -- Ancient Skyborne Blade
+
+step Ealaane Nimbuswalker: Eluvi'ana
+  when !has 284042
+  when has 264501
+  when !turnedin 97029
+  zone Zephras Isle
+  tip She turns the blade into Eluvi'ana, the Night Dancer. Never sell it: you need it at the very end.
+  turnin 97029 npc 259012 direct
+
+step Mathystral Amulet Fragments
+  when !has 284042
+  when !has 282337
+  when !has 282699
+  when !has 279277
+  when !has 279275
+  when !onquest 98028
+  when !turnedin 98028
+  zone Darkshore
+  tip The naga in the Ruins of Mathystra drop them, in the north-east. Right-click the 20 fragments to make the amulet.
+  collect 279277 @58.6,25.0            -- Mathystral Amulet
+
+step Baron Marinous
+  when !has 284042
+  when !has 282337
+  when !has 282699
+  when !onquest 98028
+  when !turnedin 98028
+  zone Darkshore
+  tip Use the amulet at the Fathom Stone. He is a level 21 elite. Right-click the globe he drops to start the quest.
+  use 279277 @58.9,22.6 optional       -- Mathystral Amulet
+  kill 270294 @58.9,22.6 optional
+  accept 98028 item 279275 @58.9,22.6
+
+step Onu: the globe
+  when !has 284042
+  when onquest 98028
+  zone Darkshore
+  tip He is in the Grove of the Ancients.
+  turnin 98028 npc 3616
+
+step Onu: ask for the globe
+  when !has 284042
+  when !has 282337
+  when !has 282699
+  when turnedin 98028
+  zone Darkshore
+  tip Talk to him again and ask for the globe back.
+  collect 282337 @43.6,76.3            -- Befouled Water Globe
+
+step The Highborne Spirit
+  when !has 284042
+  when !has 282404
+  when !has 282699
+  zone Ashenvale
+  tip On the north end of the Zoram Strand. Wear the Ancient Heirloom and carry the Befouled Water Globe, and the spirit appears. Listen until it sends you to the Tower of Althalaxx.
+  equip 264908 optional               -- Ancient Heirloom
+  goto 15.7,19.4 "The Highborne Spirit"
+  task "The spirit sent me to the tower"
+
+step Narassin's Tome
+  when !has 284042
+  when !has 282404
+  when !has 282699
+  zone Darkshore
+  tip Athrikus Narassin is at the top of the Tower of Althalaxx, a level 31 caster. He drops the Azsharan Key, which opens the strongbox beside him.
+  collect 282406 @56.0,26.3 optional   -- Azsharan Key
+  collect 282404 @56.1,26.5            -- Narassin's Tome
+
+step The Highborne Spirit: the tome
+  when !has 284042
+  when !has 282699
+  when has 282404
+  when !has 282431
+  when !has 282547
+  when !has 282548
+  zone Ashenvale
+  tip Wear the ring again and show the tome. The spirit sends you to the Shen'dralar.
+  goto 15.7,19.4 "The Highborne Spirit"
+  task "The spirit sent me to Mordent Evenshade"
+
+step Mordent Evenshade
+  when !has 284042
+  when !has 282699
+  when !has 282431
+  when !has 282547
+  when !has 282548
+  zone Shen'dralas
+  tip Carry the tome, the hilt, Eluvi'ana and the globe. Talk to him before you look for the three parts, because the tears don't drop until you did.
+  goto 35.2,46.6 "Mordent Evenshade"
+  task "He told me about the three parts"
+
+step The Star of Elune: four players
+  when !has 284042
+  when !has 282548
+  when !has 282699
+  zone Feralas
+  tip In the Ruins of Isildien, in the south. You need four players, and all four wear the Ancient Heirloom: without it nobody sees the switches or the vault. Each one goes to a switch, and you use them together. The vault opens for a few seconds and holds one star, so change the layer and repeat until everyone has theirs.
+  goto 58.5,71.0 "Switch 1, upper floor" optional
+  goto 57.3,71.7 "Switch 2" optional
+  goto 59.7,72.0 "Switch 3" optional
+  goto 61.1,73.6 "Switch 4" optional
+  collect 282548 @58.4,71.6            -- Star of Elune
+
+step Abyssal Mote: Ambassador Ardalan
+  when !has 284042
+  when !has 282547
+  when !turnedin 2783
+  when !turnedin 2801
+  zone Blasted Lands
+  tip The chest with the mote opens only for players who did the long chain of the Fallen Hero. It starts in the tower of Nethergarde Keep.
+  accept 2783 npc 7826
+
+step Abyssal Mote: Fallen Hero of the Horde
+  when !has 284042
+  when !has 282547
+  when onquest 2783
+  zone Swamp of Sorrows
+  tip He stands at the south edge of the swamp, by the way to the Blasted Lands.
+  turnin 2783 npc 7572
+
+step Abyssal Mote: A Tale of Sorrow
+  when !has 284042
+  when !has 282547
+  when turnedin 2783
+  when !turnedin 2801
+  zone Swamp of Sorrows
+  tip Listen to all of his story.
+  accept 2801
+  talk 7572 quest 2801.1 @34.3,66.1
+  turnin 2801
+
+step Abyssal Mote: The Stones That Bind Us
+  when !has 284042
+  when !has 282547
+  when turnedin 2801
+  when !turnedin 2681
+  when !onquest 2681
+  zone Swamp of Sorrows
+  accept 2681
+
+step Abyssal Mote: the servants
+  when !has 284042
+  when !has 282547
+  when onquest 2681
+  zone Blasted Lands
+  tip Each servant belongs to the stone of its master. If a kill does not count, fight the next one closer to the stone. Servants of Razelikh are in the middle, of Grol in the north-west, of Allistarj in the east and of Sevine in the west.
+  complete 2681 @53.3,58.8
+
+step Abyssal Mote: Heroes of Old
+  when !has 284042
+  when !has 282547
+  when turnedin 2801
+  when !turnedin 2701
+  zone Swamp of Sorrows
+  tip The box of the corporal is right beside him.
+  turnin 2681
+  accept 2702 "Heroes of Old"
+  turnin 2702 "Heroes of Old" npc 7750
+  accept 2701 "Heroes of Old" npc 7750
+  turnin 2701 "Heroes of Old" object 141980 @33.3,66.2
+  accept 2721 npc 7572
+
+step Abyssal Mote: Kirith
+  when !has 284042
+  when !has 282547
+  when onquest 2721
+  zone Blasted Lands
+  tip Kirith the Damned is an elite, so bring your group. His spirit takes the quest after the fight.
+  kill 7728 @69.3,30.8
+  turnin 2721 npc 7729 @68.8,31.1
+  accept 2743 npc 7729 @68.8,31.1
+
+step Abyssal Mote: The Cover of Darkness
+  when !has 284042
+  when !has 282547
+  when onquest 2743
+  zone Swamp of Sorrows
+  turnin 2743
+  accept 2744
+
+step Abyssal Mote: Loramus Thalipedes
+  when !has 284042
+  when !has 282547
+  when turnedin 2743
+  when !turnedin 3508
+  zone Azshara
+  tip He is on an island in the south of the Bay of Storms. Listen to him, and wait while he casts.
+  turnin 2744
+  accept 3141
+  complete 3141 @60.8,66.4
+  turnin 3141
+  accept 3508
+  complete 3508 @60.8,66.4
+  turnin 3508
+  accept 3509
+
+step Abyssal Mote: Lord Arkkoroc
+  when !has 284042
+  when !has 282547
+  when onquest 3509
+  zone Azshara
+  tip He is in the far east of Azshara.
+  turnin 3509
+  accept 3510
+
+step Abyssal Mote: Hetaera
+  when !has 284042
+  when !has 282547
+  when onquest 3510
+  when !complete 3510
+  zone Azshara
+  tip A level 55 elite in the Bay of Storms. Bring your group and your water breathing, and loot all three heads.
+  kill 6140 @56.7,44.8 optional
+  complete 3510 @56.7,44.8
+
+step Abyssal Mote: Lord Arkkoroc: the heads
+  when !has 284042
+  when !has 282547
+  when complete 3510
+  zone Azshara
+  turnin 3510
+
+step Abyssal Mote: the Abyssal Chest
+  when !has 284042
+  when !has 282547
+  when !has 282699
+  zone Azshara
+  tip At the bottom of the Bay of Storms. Use your water breathing first, because opening the chest takes longer than your breath.
+  collect 282547 @65.9,54.1            -- Abyssal Mote
+
+step Tears of Anguish
+  when !has 284042
+  when !has 282431 x20
+  when !has 282699
+  zone Winterspring
+  tip The Suffering and Anguished Highborne at Lake Kel'Theril drop them, but not every one. If you see none at all, talk to Mordent Evenshade first.
+  getfp "Everlook" optional
+  collect 282431 x20 @53.6,43.2        -- Tears of Anguish
+
+step The Shrine of Coalescence
+  when !has 284042
+  when !has 282699
+  zone Mount Hyjal
+  tip Take the Befouled Water Globe, the star, the mote and the 20 tears, and use the globe at the shrine.
+  use 282337 @72.7,37.2 optional       -- Befouled Water Globe
+  collect 282699 @72.7,37.2            -- Cleansed Water Globe
+
+step Mordent Evenshade: the clean globe
+  when !has 284042
+  when !has 282707
+  when !has 283387
+  when !turnedin 98685
+  zone Shen'dralas
+  tip Show him the clean globe. He sends you to Prince Tortheldrin. Keep the clean globe until the end, because you need it in your bags for the sword.
+  goto 35.2,46.6 "Mordent Evenshade"
+  task "He sent me to the prince"
+
+step Scholar Runethorn: Elven Legends
+  when !has 284042
+  when !turnedin 7482
+  when !onquest 7482
+  zone Feralas
+  tip At Feathermoon Stronghold, walking along the road. Lorekeeper Lydros makes the arcanum only for players who did this quest.
+  accept 7482 npc 14374
+
+step The Crescent Key
+  when !has 284042
+  when !has 18249
+  when !has 283387
+  zone Feralas
+  tip Wing: East of Dire Maul. Go with a group. Chase the imp Pusillin until he stops, and kill him. One key is enough for the group.
+  collect 18249 @64.8,30.0 optional    -- Crescent Key
+  task "Someone in the group has the key"
+
+step The library: Elven Legends
+  when !has 284042
+  when onquest 7482
+  when !complete 7482
+  zone Feralas
+  tip Wing: West of Dire Maul, with the key. The skeleton lies in the library, near Lorekeeper Lydros. Click it and answer.
+  interact 179544 quest 7482.1 @60.3,30.1
+
+step Scholar Runethorn: the skeleton
+  when !has 284042
+  when complete 7482
+  zone Feralas
+  turnin 7482 npc 14374
+
+step Lorekeeper Lydros: Libram of Binding
+  when !has 284042
+  when turnedin 7482
+  when !has 282707
+  when !has 283387
+  zone Feralas
+  tip Back in the library of Dire Maul. Bring the libram, the diamond, the 2 shards and the crystal. He gives you the Arcanum of Binding.
+  accept 98685 "Libram of Binding" npc 14368 @60.3,30.1 optional
+  turnin 98685 "Libram of Binding" npc 14368 @60.3,30.1 optional
+  collect 282707 @60.3,30.1            -- Arcanum of Binding
+
+step Bind the hilt
+  when !has 284042
+  when has 282707
+  zone Feralas
+  tip Use the arcanum on the Ancient Hilt in your bags.
+  use 282707 @60.3,30.1 optional       -- Arcanum of Binding
+  task "The hilt is enchanted"
+
+step Prince Tortheldrin
+  when !has 284042
+  when !has 283387
+  zone Feralas
+  tip He is in the same library. Talk to him before your group kills Immol'thar, because after that he attacks. Carry the hilt and Eluvi'ana. He gives you the Scrawled Note with a riddle. The newest guides say you need no reputation with the Shen'dralar. If he doesn't speak about the sword, wear the Royal Seal of Eldre'Thalas of your class, if you have it, because older reports say he wants to see it.
+  collect 283387 @60.3,30.1            -- Scrawled Note
+
+step The riddle
+  when !has 284042
+  zone Feralas
+  tip The note asks for two blades and a dragon's breath. The blades are Eluvi'ana and Quel'Serrar, the breath is that of Altairus. So you need one Warrior or Paladin with a finished Quel'Serrar, the sword from the quest The Forging of Quel'Serrar. That player needs no other part of the secret. Some think Quel'Shalla works too, but nobody has confirmed it.
+  task "We have a player with Quel'Serrar"
+
+step Altairus: the ritual
+  when !has 284042
+  zone Zephras Isle
+  tip Bring a raid group, with a tank and healers. The only group size we know for sure is 40. You don't have to kill him. Everyone who wants the sword needs an own enchanted hilt, Eluvi'ana and the Cleansed Water Globe in the bags.
+  enter "Zephras Isle" @58.2,30.0
+  note "1. Put the enchanted hilt on the ground in front of Altairus before the fight."
+  note "2. The tank keeps him turned to the hilt. He hits for some seconds, then breathes once and flies away. Everyone else stays out of the breath."
+  note "3. The breath must hit the hilt. If it misses, wait about 5 minutes, put the hilt down again and repeat."
+  note "4. Two players click the hilt: one with Eluvi'ana, one with Quel'Serrar. Both channel for about 10 seconds."
+  collect 284042 "Eluvi'tor" @58.2,30.0
+
+step The Shen'dorei Wisp
+  zone Zephras Isle
+  tip Eluvi'tor, the Dawn Waker, is yours. A wisp comes down a moment later, and the pet is in your bags. It glows near old elven ruins, such as those in Ashenvale, Azshara, Darkshore, Felwood, Feralas and Winterspring. Prince Tortheldrin, Mordent Evenshade and Ealaane Nimbuswalker have something new to say. Nobody knows yet if the secret goes on from here.
+  task "The secret is solved"
