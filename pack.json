@@ -2,8 +2,7 @@
   "id": "winter-veil",
   "title": "World Events",
   "author": "Marcelo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "GPL-3.0",
-  "notes": "Guides for the WoW: Forever world events, one per event.",
-  "folder": "PolestarPack_FeastOfWinterVeil"
+  "notes": "Guides for the WoW: Forever world events, one per event."
 }
