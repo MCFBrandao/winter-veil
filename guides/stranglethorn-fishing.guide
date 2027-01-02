@@ -1,0 +1,130 @@
+guide winter-veil/stranglethorn-fishing
+title Stranglethorn Fishing Extravaganza
+levels 1-60
+zone Stranglethorn Vale
+category Events
+folder Stranglethorn Fishing
+keywords fishing, contest, tournament, extravaganza, booty bay, tastyfish, riggle, jang, master angler, coin, sunday
+reward item 19970 "Arcanite Fishing Pole"
+reward item 274026 "Extravagant Extravaganza Coin" rare
+reward text The Master Angler title until the next contest
+why Win a top fishing pole, a title and a coin for a prize of your choice, every Sunday.
+
+# Sources, read 2027-01-02:
+# - Wowhead Forever: quest 8193 (40 fish, 2pm to 4pm, pole and coin), and its Fishing guide (first
+#   250 win, the coin's five prizes, 130 skill for Stranglethorn and 225 to lose no fish, lures).
+# - Icy Veins Forever Fishing guide: Expert Fishing needs level 20 and 125 Fishing.
+# - Blizzard's hotfixes of November 13 (more winners) and December 3 (schools stay until the end),
+#   as reported by Warcraft Tavern.
+# - Method.gg: Jang's coin bags and the Fishbot's trades.
+# - School places: the spawn points of object 180248 in the game data.
+# Not seen in game yet: whether a win ticks the Master Angler hand-in by itself.
+
+# ---- Level and skill check: holds nobody back, as the contest has no minimum level
+
+step Check your level and Fishing skill
+  tip The contest runs every Sunday from 2 pm to 4 pm realm time. The winning places can be gone in about 20 minutes, so finish the shopping before 2 pm. Did this guide on an earlier Sunday? Choose Reset everything in the guide window's menu first.
+  note "Any level can enter, but pirates and beasts around Booty Bay are level 30 to 45."
+  note "Level 20 with 125 Fishing: you can learn Expert Fishing, which most contest guides call for."
+  note "130 Fishing, lure and pole included: the least you need to fish here."
+  note "225 Fishing, lure and pole included: no fish gets away."
+  task "Check your level and Fishing skill, then tick this"
+
+# ---- Shopping: the Auction House first, then the vendors
+
+step Auction House: a stronger lure
+  tip Optional. It adds 100 Fishing and needs 100 Fishing to use. Bright Baubles from a vendor add 75, which is enough from 150 Fishing.
+  auction 6533 "Aquadynamic Fish Attractor" x3 either
+  task "Skip it: I will use Bright Baubles" either
+
+step Fishing supplies: a pole
+  tip Any fishing pole works. A better one you already have saves the trip.
+  buy 6256 "Fishing Pole" nearest either
+  task "I already have a fishing pole" either
+
+step Fishing supplies: Bright Baubles
+  when !has 6533 x3
+  tip Each adds 75 Fishing for 10 minutes and needs 100 Fishing to use. Three last through the race for the winning places.
+  buy 6532 "Bright Baubles" x3 nearest
+
+step Old Man Heming: Expert Fishing
+  when level>=20
+  when skill Fishing 125
+  tip He sells the book on the lower docks of Booty Bay. The book needs level 20 and 125 Fishing.
+  buy 16083 "Expert Fishing - The Bass and You" npc 2626 either
+  task "I already know Expert Fishing" either
+
+step Read the book
+  when has 16083
+  use 16083 "Expert Fishing - The Bass and You" anywhere
+
+# ---- Before 2 pm
+
+step Set your home in Booty Bay
+  tip The Hearthstone is the fastest way back with your 40 fish. Keep it ready.
+  sethome "Booty Bay"
+
+step Get ready for 2 pm
+  tip Wait by the water here, north of Booty Bay: no schools appear in the town itself. You do not need to talk to anyone first. Riggle yells when the contest starts.
+  goto 25.6,67.1 "The coast north of Booty Bay"
+  task "Free some bag space and equip your fishing pole"
+  task "Put a lure on your pole just before 2 pm"
+
+# ---- The contest
+
+step Catch 40 Speckled Tastyfish
+  loop
+  tip Fish only in Schools of Tastyfish, with the bobber inside the school. A school runs out after a few catches, so move on to the next. Crowded here? There are more schools along the shore south of Booty Bay. Keep any odd fish you catch: three rare ones trade for fishing gear. The fish vanish 4 hours after you catch them.
+  goto 25.6,67.1
+  goto 24.9,66.2
+  goto 23.8,62.5
+  goto 24.6,58.7
+  goto 26.1,58.3
+  goto 24.9,56.3
+  goto 22.9,56.4
+  goto 24.7,50
+  goto 25.8,49
+  goto 27.3,45.8
+  goto 27.2,42.3
+  goto 27.3,38.8
+  collect 19807 "Speckled Tastyfish" x40 either
+  task "The contest is over: take what I have to Booty Bay" either
+
+step Riggle Bassbait: claim your win
+  when has 19807 x40
+  tip Hearth to Booty Bay and hand him all 40 at once. The first 250 players win the pole, the coin and the title. The pole needs 300 Fishing to equip.
+  turnin 8193 "Master Angler" direct npc 15077 @27.4,76.9 either reward 19970 274026 "Extravagant Extravaganza Coin" rare
+  task "All the winning places are gone" either
+
+# ---- Prizes and trades, all beside Riggle
+
+step Jang: choose your prize
+  when has 274026
+  tip One coin buys one prize, so pick the one you want most. You can win another coin next Sunday.
+  buy 276274 "Surfer Shoes" npc 15078 either -- Walk on water for 5 minutes, once an hour
+  buy 19979 "Hook of the Master Angler" npc 15078 either -- Breathe underwater and swim 25% faster
+  buy 276275 "Bitter Baitling" npc 15078 either -- A pet
+  buy 276272 "Master Angler's Fishing Hat" npc 15078 either -- For looks only
+  buy 276273 "Empty Fish Bucket" npc 15078 either -- Off-hand, for looks only
+  task "Keep the coin for now" either
+
+step Fishbot 5000: Brownell's Blue Striped Racer
+  when has 19803
+  tip Gives Nat Pagle's Extreme Anglin' Boots, with 5 Fishing.
+  turnin 8225 direct npc 15079
+
+step Fishbot 5000: Keefer's Angelfish
+  when has 19805
+  tip Gives the Lucky Fishing Hat, with 5 Fishing.
+  turnin 8221 direct npc 15079
+
+step Fishbot 5000: Dezian Queenfish
+  when has 19806
+  tip Gives a High Test Eternium Fishing Line, which adds 5 Fishing to a pole for good.
+  turnin 8224 direct npc 15079
+
+step Jang: trade your spare Tastyfish
+  when has 19807
+  tip He swaps them for bags of coins: 10 for a Hefty Sack, 5 for a Small Bag, 1 for a Handful. Schools keep appearing until 4 pm, so you can go back for more.
+  talk 15078
+  task "Trade all your Tastyfish, then tick this"
