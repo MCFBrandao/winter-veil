@@ -17,13 +17,14 @@ why A free buff, a 14-slot bag for 50 tickets and prizes, for one week each mont
 # Places are the spawns in forever-db. They match Wowhead's, except for Chronos, whom Wowhead puts on
 # Gelvas Grimegate's spot; a guide updated on December 30 confirms 43.6, 70.8.
 # Flik's restock is 20 minutes (Wowhead and Method); Polestar's 30 is from Classic data, so not used.
-# Reputation cutoffs are Wowhead's; its commenters report slightly lower ones for the first two tiers.
+# Reputation cutoffs: Wowhead, Method and Conquest Capped agree. The quests disappear at the cutoff, and
+# can go a hand-in or two earlier. Near 5500 reputation the 20-ticket quests become their "More" versions.
 # ASSUMED: each hand-in goes straight through its giver's window, hence `direct`, as in Classic.
 
 # ---- Level check: shown at every level, and holds nobody back
 
 step Check your level and the dates
-  tip The Faire opens on a Monday and its last full day is the Sunday after. In January 2027 it is open from January 4 to 10 in Elwynn Forest, and from February 8 to 14 in Mulgore. Did this guide in an earlier month? Choose Reset everything in the guide window's menu first.
+  tip The Faire opens on a Monday morning and closes early on the next Monday, so its last full day is the Sunday. In January 2027 it is open from January 4 to 10 in Elwynn Forest, and from February 8 to 14 in Mulgore. Did this guide in an earlier month? Choose Reset everything in the guide window's menu first.
   note "The guide skips the ticket hand-ins above your level."
   note "Level 1: hand-ins for 1 ticket each, and Sayge's free buff"
   note "Level 6: the free voucher for 5 tickets, and the Darkmoon Storage Box (50 tickets)"
@@ -57,7 +58,7 @@ step Auction House: the 4-ticket items
 step Auction House: the 8-ticket items
   when level>=20
   when !rep 909 Neutral+1700
-  tip Each set is worth 8 tickets. Buy the sets that are cheap today and skip the rest: you need no profession to hand them in.
+  tip Each set is worth 8 tickets. Buy the sets that are cheap today and skip the rest: you need no profession to hand them in. The quickest bag from level 20: hand in 18 Green Iron Bracers, 3 at a time. With the free voucher that makes 53 tickets, and the Darkmoon Storage Box costs 50.
   auction 3835 "Green Iron Bracers" x3 optional -- For Kerri Hicks
   auction 4582 "Soft Bushy Tail" x5 optional -- For Yebb Neblegear
   auction 9313 "Green Firework" x36 optional -- For Rinling
@@ -81,6 +82,7 @@ step Auction House: the 20-ticket items
   auction 11404 "Evil Bat Eye" x10 optional -- For Yebb Neblegear
   auction 15994 "Thorium Widget" x6 optional -- For Rinling
   auction 15564 "Rugged Armor Kit" x8 optional -- For Chronos
+  auction 19933 "Glowing Scorpid Blood" x10 optional -- For Yebb Neblegear
   task "Buy the sets you want, then tick this"
 
 step Auction House: Dark Iron Ale Mugs
@@ -125,7 +127,7 @@ step Kerri Hicks: Coarse Weightstone
   zone Elwynn Forest
   when !rep 909 Neutral+500
   when has 3240 x10
-  tip Worth 1 ticket. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 1 ticket. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7889 "Coarse Weightstone" direct npc 14832 @40.5,69.9
 
 step Kerri Hicks: Heavy Grinding Stone
@@ -133,7 +135,7 @@ step Kerri Hicks: Heavy Grinding Stone
   when level>=10
   when !rep 909 Neutral+1100
   when has 3486 x7
-  tip Worth 4 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 4 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7890 "Heavy Grinding Stone" direct npc 14832 @40.5,69.9
 
 step Kerri Hicks: Green Iron Bracers
@@ -141,7 +143,7 @@ step Kerri Hicks: Green Iron Bracers
   when level>=20
   when !rep 909 Neutral+1700
   when has 3835 x3
-  tip Worth 8 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 8 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7891 "Green Iron Bracers" direct npc 14832 @40.5,69.9
 
 step Kerri Hicks: Big Black Mace
@@ -149,7 +151,7 @@ step Kerri Hicks: Big Black Mace
   when level>=30
   when !rep 909 Neutral+2500
   when has 7945 x1
-  tip Worth 12 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 12 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7892 "Big Black Mace" direct npc 14832 @40.5,69.9
 
 step Kerri Hicks: Dense Grinding Stone
@@ -157,13 +159,14 @@ step Kerri Hicks: Dense Grinding Stone
   when level>=40
   when has 12644 x8
   tip Worth 20 tickets. Got more? You can hand in as many sets as you like.
-  turnin 7893 "Rituals of Strength" direct npc 14832 @40.5,69.9
+  turnin 7893 "Rituals of Strength" direct npc 14832 @40.5,69.9 either
+  turnin 7939 "More Dense Grinding Stones" direct npc 14832 @40.5,69.9 either
 
 step Yebb Neblegear: Small Furry Paw
   zone Elwynn Forest
   when !rep 909 Neutral+500
   when has 5134 x5
-  tip Worth 1 ticket. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 1 ticket. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7899 "Small Furry Paws" direct npc 14829 @40.2,69.5
 
 step Yebb Neblegear: Torn Bear Pelt
@@ -171,7 +174,7 @@ step Yebb Neblegear: Torn Bear Pelt
   when level>=10
   when !rep 909 Neutral+1100
   when has 11407 x5
-  tip Worth 4 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 4 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7900 "Torn Bear Pelts" direct npc 14829 @40.2,69.5
 
 step Yebb Neblegear: Soft Bushy Tail
@@ -179,7 +182,7 @@ step Yebb Neblegear: Soft Bushy Tail
   when level>=20
   when !rep 909 Neutral+1700
   when has 4582 x5
-  tip Worth 8 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 8 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7901 "Soft Bushy Tails" direct npc 14829 @40.2,69.5
 
 step Yebb Neblegear: Vibrant Plume
@@ -187,7 +190,7 @@ step Yebb Neblegear: Vibrant Plume
   when level>=30
   when !rep 909 Neutral+2500
   when has 5117 x5
-  tip Worth 12 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 12 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7902 "Vibrant Plumes" direct npc 14829 @40.2,69.5
 
 step Yebb Neblegear: Evil Bat Eye
@@ -195,13 +198,22 @@ step Yebb Neblegear: Evil Bat Eye
   when level>=40
   when has 11404 x10
   tip Worth 20 tickets. Got more? You can hand in as many sets as you like.
-  turnin 7903 "Evil Bat Eyes" direct npc 14829 @40.2,69.5
+  turnin 7903 "Evil Bat Eyes" direct npc 14829 @40.2,69.5 either
+  turnin 7943 "More Bat Eyes" direct npc 14829 @40.2,69.5 either
+
+step Yebb Neblegear: Glowing Scorpid Blood
+  zone Elwynn Forest
+  when level>=40
+  when has 19933 x10
+  tip Worth 20 tickets. Got more? You can hand in as many sets as you like.
+  turnin 8222 "Glowing Scorpid Blood" direct npc 14829 @40.2,69.5 either
+  turnin 8223 "More Glowing Scorpid Blood" direct npc 14829 @40.2,69.5 either
 
 step Rinling: Copper Modulator
   zone Elwynn Forest
   when !rep 909 Neutral+500
   when has 4363 x5
-  tip Worth 1 ticket. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 1 ticket. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7894 "Copper Modulator" direct npc 14841 @41.7,70.7
 
 step Rinling: Whirring Bronze Gizmo
@@ -209,7 +221,7 @@ step Rinling: Whirring Bronze Gizmo
   when level>=10
   when !rep 909 Neutral+1100
   when has 4375 x7
-  tip Worth 4 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 4 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7895 "Whirring Bronze Gizmo" direct npc 14841 @41.7,70.7
 
 step Rinling: Green Firework
@@ -217,7 +229,7 @@ step Rinling: Green Firework
   when level>=20
   when !rep 909 Neutral+1700
   when has 9313 x36
-  tip Worth 8 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 8 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7896 "Green Fireworks" direct npc 14841 @41.7,70.7
 
 step Rinling: Mechanical Repair Kit
@@ -225,7 +237,7 @@ step Rinling: Mechanical Repair Kit
   when level>=30
   when !rep 909 Neutral+2500
   when has 11590 x6
-  tip Worth 12 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 12 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7897 "Mechanical Repair Kits" direct npc 14841 @41.7,70.7
 
 step Rinling: Thorium Widget
@@ -233,13 +245,14 @@ step Rinling: Thorium Widget
   when level>=40
   when has 15994 x6
   tip Worth 20 tickets. Got more? You can hand in as many sets as you like.
-  turnin 7898 "Thorium Widget" direct npc 14841 @41.7,70.7
+  turnin 7898 "Thorium Widget" direct npc 14841 @41.7,70.7 either
+  turnin 7942 "More Thorium Widgets" direct npc 14841 @41.7,70.7 either
 
 step Chronos: Embossed Leather Boots
   zone Elwynn Forest
   when !rep 909 Neutral+500
   when has 2309 x3
-  tip Worth 1 ticket. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 1 ticket. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7881 "Carnival Boots" direct npc 14833 @43.6,70.8
 
 step Chronos: Toughened Leather Armor
@@ -247,7 +260,7 @@ step Chronos: Toughened Leather Armor
   when level>=10
   when !rep 909 Neutral+1100
   when has 2314 x3
-  tip Worth 4 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 4 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7882 "Carnival Jerkins" direct npc 14833 @43.6,70.8
 
 step Chronos: Barbaric Harness
@@ -255,7 +268,7 @@ step Chronos: Barbaric Harness
   when level>=20
   when !rep 909 Neutral+1700
   when has 5739 x3
-  tip Worth 8 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 8 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7883 "The World's Largest Gnome!" direct npc 14833 @43.6,70.8
 
 step Chronos: Turtle Scale Leggings
@@ -263,7 +276,7 @@ step Chronos: Turtle Scale Leggings
   when level>=30
   when !rep 909 Neutral+2500
   when has 8185 x1
-  tip Worth 12 tickets. Got more? Hand them in too, until your Darkmoon Faire reputation is too high for this one.
+  tip Worth 12 tickets. Got more? Hand them in too. Not offered? Your Darkmoon Faire reputation is too high for this one: skip the step.
   turnin 7884 "Crocolisk Boy and the Bearded Murloc" direct npc 14833 @43.6,70.8
 
 step Chronos: Rugged Armor Kit
@@ -271,11 +284,12 @@ step Chronos: Rugged Armor Kit
   when level>=40
   when has 15564 x8
   tip Worth 20 tickets. Got more? You can hand in as many sets as you like.
-  turnin 7885 "Armor Kits" direct npc 14833 @43.6,70.8
+  turnin 7885 "Armor Kits" direct npc 14833 @43.6,70.8 either
+  turnin 7941 "More Armor Kits" direct npc 14833 @43.6,70.8 either
 
 step Gelvas Grimegate: spend your tickets
   zone Elwynn Forest
-  tip The Darkmoon Storage Box is a 14-slot bag, and you can carry only one. Keep your other tickets for next month if you like.
+  tip The Darkmoon Storage Box is a 14-slot bag. Each character can own only one. Tickets cannot be sent to another character, but the bag can be mailed.
   note "5 tickets: Minor Darkmoon Prize (level 15)"
   note "12 tickets: Lesser Darkmoon Prize (level 30)"
   note "40 tickets: Greater Darkmoon Prize (level 45)"
@@ -299,5 +313,5 @@ step Flik: the frogs
 
 step Before you leave
   note "A full Darkmoon deck, Ace to Eight, goes to Professor Thaddeus Paleo at the Faire for a level 60 trinket."
-  note "Extra tickets and items keep until the next Faire: February 8 to 14, in Mulgore."
+  note "The next Faire is from February 8 to 14, in Mulgore."
   task "Done for this month"

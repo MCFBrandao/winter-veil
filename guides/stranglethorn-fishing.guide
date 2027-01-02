@@ -93,8 +93,8 @@ step Catch 40 Speckled Tastyfish
 # No `when has` for the fish here or for the coin below: the hand-in takes the fish, and a coin that
 # reaches the bags a moment later would find its step already passed for good.
 step Riggle Bassbait: claim your win
-  tip Hearth to Booty Bay and hand him all 40 at once. The first 250 players win the pole, the coin and the title. The pole needs 300 Fishing to equip.
-  turnin 8193 "Master Angler" direct npc 15077 @27.4,76.9 either reward 19970 274026 "Extravagant Extravaganza Coin" rare
+  tip Hearth to Booty Bay and hand him all 40 at once. The first 250 players win the coin, the title and a choice of two: the Arcanite Fishing Pole, which needs 300 Fishing to equip, or the Hook of the Master Angler. The coin can buy the Hook too, so the pole is usually the better pick.
+  turnin 8193 "Master Angler" direct npc 15077 @27.4,76.9 either choose 19970 19979 reward 274026 "Extravagant Extravaganza Coin" rare
   task "No win: fewer than 40 fish, or all places gone" either
 
 # ---- Prizes and trades, all beside Riggle
@@ -126,6 +126,6 @@ step Fishbot 5000: Dezian Queenfish
 
 step Jang: trade your spare Tastyfish
   when has 19807
-  tip He swaps them for bags of coins: 10 for a Hefty Sack, 5 for a Small Bag, 1 for a Handful. Schools keep appearing until 4 pm, so you can go back for more.
+  tip He swaps them for bags of coins: 10 for a Hefty Sack, 5 for a Small Bag, 1 for a Handful. For 20 he gives a Message in a Bottle. Schools keep appearing until 4 pm, so you can go back for more.
   talk 15078
   task "Trade all your Tastyfish, then tick this"
