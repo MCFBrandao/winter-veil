@@ -1,0 +1,689 @@
+guide winter-veil/lunar-festival
+title Lunar Festival
+levels 1-60
+zone Moonglade
+category Events
+folder Lunar Festival
+coords live
+keywords lunar festival, elder, elders, coin of ancestry, omen, moonglade, fireworks, rocket, festive dress, elune's candle, elune's lantern
+reward item 21157 21538 21539 21541 21543 21544
+reward item 21713 "Elune's Candle"
+reward item 21540 "Elune's Lantern"
+reward text 50 reputation with your whole faction from every elder
+why Outfits, toys and easy reputation from visiting the elders, only from February 2 to 16.
+
+# Sources, read 2027-01-02: Wowhead's WoW Forever quest pages (ids, levels, rewards); Polestar's
+# forever-db and QuestieDB for Forever (places, coin costs), which agree with each other; Wowhead's
+# Classic guide (landmarks). The event has not run in Forever yet, so places are the Classic ones on
+# Forever's maps. An elder's quest has only a hand-in text: one talk completes it, hence `direct`.
+# Left out: Mossheart (98977) and Frostleaf (98983), new in Forever, whose places nobody knows yet.
+
+# ---- Level check: shown at every level, and holds nobody back
+
+step Check your level and the time left
+  tip The festival ends on February 16, 2027, at 10 AM Pacific time by Wowhead's calendar, so treat February 15 as the last day. Short on time? Visit the elders in your own capitals and starting zones: that is 6 coins, enough for an outfit.
+  note "The guide skips the zones above your level. Come back to it when you level up during the event."
+  note "Level 1: the fireworks, Moonglade, your capitals and your starting zones"
+  note "Level 10: Westfall, Loch Modan, Darkshore, Silverpine, The Barrens and Elune's Candle"
+  note "Level 20: Ashenvale, Thousand Needles and Stranglethorn Vale"
+  note "Level 30: the other faction's towns"
+  note "Level 40: Tanaris, Feralas, The Hinterlands, Searing Gorge, Azshara, Felwood, Un'Goro and the raid boss Omen"
+  note "Level 50: Burning Steppes, Blasted Lands, the Plaguelands, Winterspring and Silithus"
+  task "Check your level and the time left, then tick this"
+
+# ---- Shopping. Nothing in the event needs the Auction House, so the vendor comes first.
+
+step Lunar Festival Vendor: rockets
+  only Alliance
+  zone Stormwind City
+  when !turnedin 8867
+  tip Any color works for the quest. The Auction House has nothing you need for this event.
+  buy 21557 "Small Red Rocket" x8 npc 15898 @37.3,64
+  buy 21576 "Red Rocket Cluster" x2 npc 15898 @37.3,64
+
+step Lunar Festival Vendor: rockets
+  only Horde
+  zone Orgrimmar
+  when !turnedin 8867
+  tip Any color works for the quest. The Auction House has nothing you need for this event.
+  buy 21557 "Small Red Rocket" x8 npc 15898 @41.3,32.4
+  buy 21576 "Red Rocket Cluster" x2 npc 15898 @41.3,32.4
+
+# ---- Your capital: the fireworks quest
+
+step Lunar Festival Harbinger, sent by the festival crier
+  only Alliance
+  zone Stormwind City
+  when onquest 8871
+  turnin 8871 "The Lunar Festival" npc 15895 @37.7,65.6
+
+step Lunar Festival Harbinger
+  only Alliance
+  zone Stormwind City
+  accept 8867 "Lunar Fireworks" npc 15895 @37.7,65.6
+
+step Lunar Festival Harbinger, sent by the festival crier
+  only Horde
+  zone Orgrimmar
+  when onquest 8873
+  turnin 8873 "The Lunar Festival" npc 15895 @41.7,32
+
+step Lunar Festival Harbinger
+  only Horde
+  zone Orgrimmar
+  accept 8867 "Lunar Fireworks" npc 15895 @41.7,32
+
+step Light the fireworks
+  only Alliance
+  zone Stormwind City
+  when onquest 8867
+  tip Stand next to a launcher and use the rockets from your bags: small ones at a Firework Launcher, clusters at a Cluster Launcher.
+  use 21557 "Small Red Rocket" quest 8867.1 @37.1,64.4
+  use 21576 "Red Rocket Cluster" quest 8867.2 @36.9,64.8
+
+step Light the fireworks
+  only Horde
+  zone Orgrimmar
+  when onquest 8867
+  tip Stand next to a launcher and use the rockets from your bags: small ones at a Firework Launcher, clusters at a Cluster Launcher.
+  use 21557 "Small Red Rocket" quest 8867.1 @41.5,30.6
+  use 21576 "Red Rocket Cluster" quest 8867.2 @41.2,30.6
+
+step Lunar Festival Harbinger: your invitation
+  only Alliance
+  zone Stormwind City
+  tip Keep the Lunar Festival Invitation: it takes you to Moonglade and back, every 10 minutes, until the festival ends.
+  turnin 8867 "Lunar Fireworks" npc 15895 @37.7,65.6
+  accept 8883 "Valadar Starsong" npc 15895 @37.7,65.6
+
+step Lunar Festival Harbinger: your invitation
+  only Horde
+  zone Orgrimmar
+  tip Keep the Lunar Festival Invitation: it takes you to Moonglade and back, every 10 minutes, until the festival ends.
+  turnin 8867 "Lunar Fireworks" npc 15895 @41.7,32
+  accept 8883 "Valadar Starsong" npc 15895 @41.7,32
+
+step Elder Hammershout, Stormwind City
+  only Alliance
+  zone Stormwind City
+  tip Your first elder. Each one gives a Coin of Ancestry and 50 reputation with your faction.
+  turnin 8646 "Hammershout the Elder" direct npc 15562 @36.3,66.1 -- In the Park
+
+step Elder Darkhorn, Orgrimmar
+  only Horde
+  zone Orgrimmar
+  tip Your first elder. Each one gives a Coin of Ancestry and 50 reputation with your faction.
+  turnin 8677 "Darkhorn the Elder" direct npc 15579 @41.1,33.8 -- In the Valley of Wisdom
+
+# ---- Moonglade
+
+step Travel to Moonglade
+  only Alliance
+  zone Stormwind City
+  when onquest 8883
+  tip Stand in the beam of moonlight.
+  use 21711 "Lunar Festival Invitation" @37.4,65
+
+step Travel to Moonglade
+  only Horde
+  zone Orgrimmar
+  when onquest 8883
+  tip Stand in the beam of moonlight.
+  use 21711 "Lunar Festival Invitation" @41,31.1
+
+step Valadar Starsong
+  zone Moonglade
+  when onquest 8883
+  tip To go back to your capital, use the Invitation in a beam of moonlight at the festival camp west of the lake.
+  turnin 8883 "Valadar Starsong" npc 15864 @53.6,35.3
+
+# ---- The elders, one route for each faction
+
+# ---- Alliance: Eastern Kingdoms
+
+step Elder Stormbrow, Elwynn Forest
+  only Alliance
+  zone Elwynn Forest
+  turnin 8649 "Stormbrow the Elder" direct npc 15565 @39.8,63.7 -- By the pond northwest of Goldshire
+
+step Elder Skychaser, Westfall
+  only Alliance
+  zone Westfall
+  when level>=10
+  turnin 8675 "Skychaser the Elder" direct npc 15577 @56.6,47.1 -- At the Sentinel Hill tower
+
+step Elder Winterhoof, Stranglethorn Vale
+  only Alliance
+  zone Stranglethorn Vale
+  when level>=20
+  turnin 8674 "Winterhoof the Elder" direct npc 15576 @27.6,74.3 -- In Booty Bay
+
+step Elder Starglade, Stranglethorn Vale
+  only Alliance
+  zone Stranglethorn Vale
+  when level>=20
+  turnin 8716 "Starglade the Elder" direct npc 15596 @53.1,18.4 -- Outside Zul'Gurub
+
+step Elder Bellowrage, Blasted Lands
+  only Alliance
+  zone Blasted Lands
+  when level>=50
+  turnin 8647 "Bellowrage the Elder" direct npc 15563 @58.8,51.7 -- By the crater of the Dark Portal
+
+step Elder Rumblerock, Burning Steppes
+  only Alliance
+  zone Burning Steppes
+  when level>=50
+  turnin 8636 "Rumblerock the Elder" direct npc 15557 @82.2,46.5 -- At Dreadmaul Rock
+
+step Elder Dawnstrider, Burning Steppes
+  only Alliance
+  zone Burning Steppes
+  when level>=50
+  turnin 8683 "Dawnstrider the Elder" direct npc 15585 @64.5,24 -- By the bridge to Flame Crest
+
+step Elder Ironband, Searing Gorge
+  only Alliance
+  zone Searing Gorge
+  when level>=40
+  turnin 8651 "Ironband the Elder" direct npc 15567 @21.4,79 -- At Blackchar Cave
+
+step Elder Bronzebeard, Ironforge
+  only Alliance
+  zone Ironforge
+  turnin 8866 "Bronzebeard the Elder" direct npc 15871 @29.2,17 -- In the Mystic Ward
+
+step Elder Goldwell, Dun Morogh
+  only Alliance
+  zone Dun Morogh
+  turnin 8653 "Goldwell the Elder" direct npc 15569 @46.8,51.6 -- In Kharanos
+
+step Elder Silvervein, Loch Modan
+  only Alliance
+  zone Loch Modan
+  when level>=10
+  turnin 8642 "Silvervein the Elder" direct npc 15558 @33.3,46.5 -- In Thelsamar
+
+step Elder Highpeak, The Hinterlands
+  only Alliance
+  zone The Hinterlands
+  when level>=40
+  turnin 8643 "Highpeak the Elder" direct npc 15559 @50,48 -- At the Creeping Ruin
+
+step Elder Moonstrike, Western Plaguelands
+  only Alliance
+  zone Western Plaguelands
+  when level>=50
+  turnin 8714 "Moonstrike the Elder" direct npc 15594 @69.2,73.5 -- Outside Scholomance
+
+step Elder Meadowrun, Western Plaguelands
+  only Alliance
+  zone Western Plaguelands
+  when level>=50
+  turnin 8722 "Meadowrun the Elder" direct npc 15602 @66,47.8 -- Near the Weeping Cave
+
+step Elder Windrun, Eastern Plaguelands
+  only Alliance
+  zone Eastern Plaguelands
+  when level>=50
+  turnin 8688 "Windrun the Elder" direct npc 15592 @34.1,64.1 -- At the Crown Guard Tower
+
+step Elder Snowcrown, Eastern Plaguelands
+  only Alliance
+  zone Eastern Plaguelands
+  when level>=50
+  turnin 8650 "Snowcrown the Elder" direct npc 15566 @71.7,50.7 -- At Light's Hope Chapel
+
+step Elder Graveborn, Tirisfal Glades
+  only Alliance
+  zone Tirisfal Glades
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8652 "Graveborn the Elder" direct npc 15568 @61.9,53.8 -- In Brill
+
+step Elder Obsidian, Silverpine Forest
+  only Alliance
+  zone Silverpine Forest
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8645 "Obsidian the Elder" direct npc 15561 @45,41.1 -- At the Sepulcher
+
+# ---- Alliance: Kalimdor
+
+step Elder Bladeswift, Darnassus
+  only Alliance
+  zone Darnassus
+  turnin 8718 "Bladeswift the Elder" direct npc 15598 @33.5,14.3 -- In the Cenarion Enclave
+
+step Elder Bladeleaf, Teldrassil
+  only Alliance
+  zone Teldrassil
+  turnin 8715 "Bladeleaf the Elder" direct npc 15595 @57.3,60.8 -- In Dolanaar
+
+step Elder Starweave, Darkshore
+  only Alliance
+  zone Darkshore
+  when level>=10
+  turnin 8721 "Starweave the Elder" direct npc 15601 @36.8,46.8 -- In Auberdine
+
+step Elder Riversong, Ashenvale
+  only Alliance
+  zone Ashenvale
+  when level>=20
+  turnin 8725 "Riversong the Elder" direct npc 15605 @35.6,48.8 -- At Astranaar
+
+step Elder Nightwind, Felwood
+  only Alliance
+  zone Felwood
+  when level>=40
+  turnin 8723 "Nightwind the Elder" direct npc 15603 @37.6,53 -- At Jaedenar
+
+step Elder Brightspear, Winterspring
+  only Alliance
+  zone Winterspring
+  when level>=50
+  turnin 8726 "Brightspear the Elder" direct npc 15606 @55.6,43.7 -- By Lake Kel'Theril
+
+step Elder Stonespire, Winterspring
+  only Alliance
+  zone Winterspring
+  when level>=50
+  turnin 8672 "Stonespire the Elder" direct npc 15574 @61.4,37.8 -- In Everlook
+
+step Elder Skygleam, Azshara
+  only Alliance
+  zone Azshara
+  when level>=40
+  turnin 8720 "Skygleam the Elder" direct npc 15600 @72.6,85.2 -- At the Ravencrest Monument
+
+step Elder Runetotem, Durotar
+  only Alliance
+  zone Durotar
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8670 "Runetotem the Elder" direct npc 15572 @53.2,43.7 -- In Razor Hill
+
+step Elder Windtotem, The Barrens
+  only Alliance
+  zone The Barrens
+  when level>=10
+  turnin 8680 "Windtotem the Elder" direct npc 15582 @62.7,36.7 -- In Ratchet, a neutral town
+
+step Elder Moonwarden, The Barrens
+  only Alliance
+  zone The Barrens
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8717 "Moonwarden the Elder" direct npc 15597 @51.4,30.7 -- At the Crossroads
+
+step Elder High Mountain, The Barrens
+  only Alliance
+  zone The Barrens
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8686 "High Mountain the Elder" direct npc 15588 @45.1,57.9 -- At Camp Taurajo
+
+step Elder Bloodhoof, Mulgore
+  only Alliance
+  zone Mulgore
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8673 "Bloodhoof the Elder" direct npc 15575 @47.5,57.8 -- Near Bloodhoof Village
+
+step Elder Skyseer, Thousand Needles
+  only Alliance
+  zone Thousand Needles
+  when level>=30
+  tip This is Horde ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8682 "Skyseer the Elder" direct npc 15584 @45.3,50 -- At Freewind Post
+
+step Elder Morningdew, Thousand Needles
+  only Alliance
+  zone Thousand Needles
+  when level>=20
+  turnin 8724 "Morningdew the Elder" direct npc 15604 @79.2,77.1 -- At the Mirage Raceway
+
+step Elder Dreamseer, Tanaris
+  only Alliance
+  zone Tanaris
+  when level>=40
+  turnin 8684 "Dreamseer the Elder" direct npc 15586 @51.5,27.8 -- In Gadgetzan
+
+step Elder Ragetotem, Tanaris
+  only Alliance
+  zone Tanaris
+  when level>=40
+  turnin 8671 "Ragetotem the Elder" direct npc 15573 @36.3,80.5 -- In the Valley of the Watchers
+
+step Elder Thunderhorn, Un'Goro Crater
+  only Alliance
+  zone Un'Goro Crater
+  when level>=40
+  turnin 8681 "Thunderhorn the Elder" direct npc 15583 @50.3,76.1 -- At the Slithering Scar
+
+step Elder Bladesing, Silithus
+  only Alliance
+  zone Silithus
+  when level>=50
+  turnin 8719 "Bladesing the Elder" direct npc 15599 @49,37.7 -- At Cenarion Hold
+
+step Elder Primestone, Silithus
+  only Alliance
+  zone Silithus
+  when level>=50
+  turnin 8654 "Primestone the Elder" direct npc 15570 @23.1,11.8 -- At the Crystal Vale
+
+step Elder Mistwalker, Feralas
+  only Alliance
+  zone Feralas
+  when level>=40
+  turnin 8685 "Mistwalker the Elder" direct npc 15587 @62.6,31 -- At the arena outside Dire Maul
+
+step Elder Grimtotem, Feralas
+  only Alliance
+  zone Feralas
+  when level>=40
+  turnin 8679 "Grimtotem the Elder" direct npc 15581 @76.7,37.9 -- At the Lariss Pavilion
+
+# ---- Horde: Kalimdor
+
+step Elder Runetotem, Durotar
+  only Horde
+  zone Durotar
+  turnin 8670 "Runetotem the Elder" direct npc 15572 @53.2,43.7 -- In Razor Hill
+
+step Elder Windtotem, The Barrens
+  only Horde
+  zone The Barrens
+  when level>=10
+  turnin 8680 "Windtotem the Elder" direct npc 15582 @62.7,36.7 -- In Ratchet, a neutral town
+
+step Elder Moonwarden, The Barrens
+  only Horde
+  zone The Barrens
+  when level>=10
+  turnin 8717 "Moonwarden the Elder" direct npc 15597 @51.4,30.7 -- At the Crossroads
+
+step Elder High Mountain, The Barrens
+  only Horde
+  zone The Barrens
+  when level>=10
+  turnin 8686 "High Mountain the Elder" direct npc 15588 @45.1,57.9 -- At Camp Taurajo
+
+step Elder Bloodhoof, Mulgore
+  only Horde
+  zone Mulgore
+  turnin 8673 "Bloodhoof the Elder" direct npc 15575 @47.5,57.8 -- Near Bloodhoof Village
+
+step Elder Proudhorn, Thunder Bluff
+  only Horde
+  zone Thunder Bluff
+  turnin 8678 "Proudhorn the Elder" direct npc 15580 @73,23.4 -- On the Elder Rise
+
+step Elder Skyseer, Thousand Needles
+  only Horde
+  zone Thousand Needles
+  when level>=20
+  turnin 8682 "Skyseer the Elder" direct npc 15584 @45.3,50 -- At Freewind Post
+
+step Elder Morningdew, Thousand Needles
+  only Horde
+  zone Thousand Needles
+  when level>=20
+  turnin 8724 "Morningdew the Elder" direct npc 15604 @79.2,77.1 -- At the Mirage Raceway
+
+step Elder Dreamseer, Tanaris
+  only Horde
+  zone Tanaris
+  when level>=40
+  turnin 8684 "Dreamseer the Elder" direct npc 15586 @51.5,27.8 -- In Gadgetzan
+
+step Elder Ragetotem, Tanaris
+  only Horde
+  zone Tanaris
+  when level>=40
+  turnin 8671 "Ragetotem the Elder" direct npc 15573 @36.3,80.5 -- In the Valley of the Watchers
+
+step Elder Thunderhorn, Un'Goro Crater
+  only Horde
+  zone Un'Goro Crater
+  when level>=40
+  turnin 8681 "Thunderhorn the Elder" direct npc 15583 @50.3,76.1 -- At the Slithering Scar
+
+step Elder Bladesing, Silithus
+  only Horde
+  zone Silithus
+  when level>=50
+  turnin 8719 "Bladesing the Elder" direct npc 15599 @49,37.7 -- At Cenarion Hold
+
+step Elder Primestone, Silithus
+  only Horde
+  zone Silithus
+  when level>=50
+  turnin 8654 "Primestone the Elder" direct npc 15570 @23.1,11.8 -- At the Crystal Vale
+
+step Elder Mistwalker, Feralas
+  only Horde
+  zone Feralas
+  when level>=40
+  turnin 8685 "Mistwalker the Elder" direct npc 15587 @62.6,31 -- At the arena outside Dire Maul
+
+step Elder Grimtotem, Feralas
+  only Horde
+  zone Feralas
+  when level>=40
+  turnin 8679 "Grimtotem the Elder" direct npc 15581 @76.7,37.9 -- At the Lariss Pavilion
+
+step Elder Riversong, Ashenvale
+  only Horde
+  zone Ashenvale
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8725 "Riversong the Elder" direct npc 15605 @35.6,48.8 -- At Astranaar
+
+step Elder Nightwind, Felwood
+  only Horde
+  zone Felwood
+  when level>=40
+  turnin 8723 "Nightwind the Elder" direct npc 15603 @37.6,53 -- At Jaedenar
+
+step Elder Brightspear, Winterspring
+  only Horde
+  zone Winterspring
+  when level>=50
+  turnin 8726 "Brightspear the Elder" direct npc 15606 @55.6,43.7 -- By Lake Kel'Theril
+
+step Elder Stonespire, Winterspring
+  only Horde
+  zone Winterspring
+  when level>=50
+  turnin 8672 "Stonespire the Elder" direct npc 15574 @61.4,37.8 -- In Everlook
+
+step Elder Skygleam, Azshara
+  only Horde
+  zone Azshara
+  when level>=40
+  turnin 8720 "Skygleam the Elder" direct npc 15600 @72.6,85.2 -- At the Ravencrest Monument
+
+step Elder Starweave, Darkshore
+  only Horde
+  zone Darkshore
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8721 "Starweave the Elder" direct npc 15601 @36.8,46.8 -- In Auberdine
+
+step Elder Bladeleaf, Teldrassil
+  only Horde
+  zone Teldrassil
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8715 "Bladeleaf the Elder" direct npc 15595 @57.3,60.8 -- In Dolanaar
+
+# ---- Horde: Eastern Kingdoms
+
+step Elder Darkcore, Undercity
+  only Horde
+  zone Undercity
+  turnin 8648 "Darkcore the Elder" direct npc 15564 @66.6,38.2 -- Just inside the city
+
+step Elder Graveborn, Tirisfal Glades
+  only Horde
+  zone Tirisfal Glades
+  turnin 8652 "Graveborn the Elder" direct npc 15568 @61.9,53.8 -- In Brill
+
+step Elder Obsidian, Silverpine Forest
+  only Horde
+  zone Silverpine Forest
+  when level>=10
+  turnin 8645 "Obsidian the Elder" direct npc 15561 @45,41.1 -- At the Sepulcher
+
+step Elder Moonstrike, Western Plaguelands
+  only Horde
+  zone Western Plaguelands
+  when level>=50
+  turnin 8714 "Moonstrike the Elder" direct npc 15594 @69.2,73.5 -- Outside Scholomance
+
+step Elder Meadowrun, Western Plaguelands
+  only Horde
+  zone Western Plaguelands
+  when level>=50
+  turnin 8722 "Meadowrun the Elder" direct npc 15602 @66,47.8 -- Near the Weeping Cave
+
+step Elder Windrun, Eastern Plaguelands
+  only Horde
+  zone Eastern Plaguelands
+  when level>=50
+  turnin 8688 "Windrun the Elder" direct npc 15592 @34.1,64.1 -- At the Crown Guard Tower
+
+step Elder Snowcrown, Eastern Plaguelands
+  only Horde
+  zone Eastern Plaguelands
+  when level>=50
+  turnin 8650 "Snowcrown the Elder" direct npc 15566 @71.7,50.7 -- At Light's Hope Chapel
+
+step Elder Highpeak, The Hinterlands
+  only Horde
+  zone The Hinterlands
+  when level>=40
+  turnin 8643 "Highpeak the Elder" direct npc 15559 @50,48 -- At the Creeping Ruin
+
+step Elder Silvervein, Loch Modan
+  only Horde
+  zone Loch Modan
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8642 "Silvervein the Elder" direct npc 15558 @33.3,46.5 -- In Thelsamar
+
+step Elder Goldwell, Dun Morogh
+  only Horde
+  zone Dun Morogh
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8653 "Goldwell the Elder" direct npc 15569 @46.8,51.6 -- In Kharanos
+
+step Elder Ironband, Searing Gorge
+  only Horde
+  zone Searing Gorge
+  when level>=40
+  turnin 8651 "Ironband the Elder" direct npc 15567 @21.4,79 -- At Blackchar Cave
+
+step Elder Dawnstrider, Burning Steppes
+  only Horde
+  zone Burning Steppes
+  when level>=50
+  turnin 8683 "Dawnstrider the Elder" direct npc 15585 @64.5,24 -- By the bridge to Flame Crest
+
+step Elder Rumblerock, Burning Steppes
+  only Horde
+  zone Burning Steppes
+  when level>=50
+  turnin 8636 "Rumblerock the Elder" direct npc 15557 @82.2,46.5 -- At Dreadmaul Rock
+
+step Elder Stormbrow, Elwynn Forest
+  only Horde
+  zone Elwynn Forest
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8649 "Stormbrow the Elder" direct npc 15565 @39.8,63.7 -- By the pond northwest of Goldshire
+
+step Elder Skychaser, Westfall
+  only Horde
+  zone Westfall
+  when level>=30
+  tip This is Alliance ground and its guards attack on sight. Ride straight to the elder, or skip this step.
+  turnin 8675 "Skychaser the Elder" direct npc 15577 @56.6,47.1 -- At the Sentinel Hill tower
+
+step Elder Starglade, Stranglethorn Vale
+  only Horde
+  zone Stranglethorn Vale
+  when level>=20
+  turnin 8716 "Starglade the Elder" direct npc 15596 @53.1,18.4 -- Outside Zul'Gurub
+
+step Elder Winterhoof, Stranglethorn Vale
+  only Horde
+  zone Stranglethorn Vale
+  when level>=20
+  turnin 8674 "Winterhoof the Elder" direct npc 15576 @27.6,74.3 -- In Booty Bay
+
+step Elder Bellowrage, Blasted Lands
+  only Horde
+  zone Blasted Lands
+  when level>=50
+  turnin 8647 "Bellowrage the Elder" direct npc 15563 @58.8,51.7 -- By the crater of the Dark Portal
+
+# ---- Optional elders, before the coins are spent
+
+step More elders: dungeons and enemy capitals
+  tip All of these are optional. Tick the line to move on to spending your coins.
+  note "Zul'Farrak: Elder Wildmane, by Gahz'rilla's pool"
+  note "Maraudon: Elder Splitrock, at Zaetar's Grave"
+  note "Sunken Temple: Elder Starsong, in the Pit of Sacrifice"
+  note "Blackrock Depths: Elder Morndeep, in the Ring of Law"
+  note "Blackrock Spire: Elder Stonefort, in Hordemar City"
+  note "Stratholme: Elder Farwhisper, on Festival Lane"
+  note "Each enemy capital has an elder too: expect guards and players"
+  task "Done with the optional elders"
+
+# ---- Spending the coins: Valadar and Fariel Starsong, side by side in Nighthaven
+
+step Elune's Candle
+  zone Moonglade
+  when level>=10
+  when has 21100 x5
+  tip Want an outfit more, and hold fewer than 10 coins? Skip this step.
+  turnin 8862 "Elune's Candle" direct npc 15864 @53.6,35.3 -- Costs 5 Coins of Ancestry
+
+step A festive outfit
+  zone Moonglade
+  when has 21100 x5
+  turnin 8864 "Festive Lunar Dresses" direct either npc 15864 @53.6,35.3 -- Costs 5 coins: a green, pink or purple dress
+  turnin 8865 "Festive Lunar Pant Suits" direct either npc 15864 @53.6,35.3 -- Costs 5 coins: a black, teal or blue pant suit
+  task "I am keeping my coins" either
+
+step Spend the other coins
+  zone Moonglade
+  when has 21100
+  tip Do not spend coins on Small, Large, Cluster or Large Cluster Rockets: those quests may no longer give their recipes in Forever.
+  note "Valadar: 8 Festival Dumplings for 1 coin, or another outfit for 5"
+  note "Fariel, 5 coins each: the Festive Recipes for Tailoring (level 50), the Firework Launcher (level 45) and the Cluster Launcher (level 55) for Engineering"
+  task "Spend your coins with Valadar or Fariel Starsong" @53.8,35.3
+
+# ---- Omen, a raid
+
+step Elune's Blessing
+  zone Moonglade
+  when level>=40
+  tip Omen is a raid boss. Take this only if you have a raid, or if others are fighting him.
+  accept 8868 "Elune's Blessing" either npc 15864 @53.6,35.3
+  task "Skip Omen" either
+
+step Omen
+  zone Moonglade
+  when onquest 8868
+  tip Fire about 20 rocket clusters at the Cluster Launchers by the lake to wake him. After he dies, stand in the moonlight over his body for the blessing.
+  complete 8868 "Elune's Blessing" group 40 @63.7,62.4
+
+step Valadar Starsong: Elune's Lantern
+  zone Moonglade
+  when onquest 8868
+  turnin 8868 "Elune's Blessing" npc 15864 @53.6,35.3
