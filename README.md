@@ -1,7 +1,7 @@
 # World Events
 
-Polestar community guides for the world events in WoW: Forever. Each event has its own folder in the
-guide menu, under Events, and new events arrive as updates.
+Polestar community guides for the world events in WoW: Forever. In the guide menu they are
+under Community guides, World Events, with a folder per event. New events arrive as updates.
 
 | Event | Guide | When |
 | --- | --- | --- |
