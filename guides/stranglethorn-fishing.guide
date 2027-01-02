@@ -50,13 +50,13 @@ step Fishing supplies: Bright Baubles
 step Old Man Heming: Expert Fishing
   when level>=20
   when skill Fishing 125
-  tip He sells the book on the lower docks of Booty Bay. Already an Expert? This step ticks itself.
+  tip He sells the book on the lower docks of Booty Bay. The book needs level 20 and 125 Fishing.
   buy 16083 "Expert Fishing - The Bass and You" npc 2626 either
-  train Fishing Expert "Already an Expert" either
+  task "I already know Expert Fishing" either
 
 step Read the book
   when has 16083
-  train Fishing Expert "Read Expert Fishing - The Bass and You"
+  use 16083 "Expert Fishing - The Bass and You" anywhere
 
 # ---- Before 2 pm
 
