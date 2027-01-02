@@ -1,0 +1,158 @@
+guide winter-veil/love-is-in-the-air-alliance
+title Love is in the Air (Alliance)
+faction Alliance
+levels 1-60
+zone Stormwind City
+category Events
+folder Love is in the Air
+coords live
+keywords love is in the air, valentine, holiday, event, perfume, cologne, love token, dress, dinner suit, kwee
+reward item 22276 "Lovely Red Dress" 22278 "Lovely Blue Dress" 22280 "Lovely Purple Dress" 22277 "Red Dinner Suit" 22281 "Blue Dinner Suit" 22282 "Purple Dinner Suit"
+reward item 21812 "Box of Chocolates"
+why One of six holiday outfits for a short quest chain, open from level 1, between February 11 and 16.
+
+# Sources, read 2027-01-02. Quests, givers and rewards: the WoW Forever quest pages of Wowhead.
+# Places and quest order: QuestieDB's Forever data. Dates: the game's calendar, and the client
+# data on foreverdb.net. Gift rules and city buffs: the WoW Classic guides of Wowhead and
+# Warcraft Tavern, as nobody has played this event in Forever yet.
+
+# ---- Level check: shown at every level, and holds nobody back
+
+step Check your level and the time left
+  tip The event runs from February 11 to the morning of February 16, 2027. Short on time? Do the quest chain and leave the gift hunt.
+  note "Level 1: every quest and gift in this guide"
+  note "The last stop is in the hills above Hillsbrad Foothills, where most enemies are level 20 to 40. Below level 30, keep to the road or bring a friend."
+  task "Check your level and the time left, then tick this"
+
+# ---- Shopping: nothing here comes from the Auction House, so it is one innkeeper
+
+step Innkeeper Allison: perfume, cologne and Love Tokens
+  when !turnedin 9024
+  tip Nothing in this guide needs the Auction House. Buy both bottles: a quest asks for one of each, and used ones count. For the gift hunt at the end, buy about 60 more Love Tokens; every city's innkeeper sells them.
+  buy 21829 "Perfume Bottle" npc 6740
+  buy 21833 "Cologne Bottle" npc 6740
+  buy 21815 "Love Token" x10 npc 6740
+
+# ---- The quest chain
+
+step Aristan Mottar
+  tip He stands outside the bank. Colara Dean beside him only takes love letters, which pay nothing.
+  accept 8903 npc 16105
+
+step A card from a guard
+  when onquest 8903
+  tip Wear Perfume for male guards and Cologne for female ones, then give a Love Token to a guard with a heart overhead. Open the gift: the card comes by chance, so try several guards. The keep has plenty.
+  use 21829 "Perfume Bottle" anywhere optional
+  use 21833 "Cologne Bottle" anywhere optional
+  collect 22143 "Stormwind Guard's Card" quest 8903.1 @80.6,37.9
+
+step Aristan Mottar: the card
+  turnin 8903 npc 16105
+
+step Aristan Mottar: a hunch
+  accept 9024 npc 16105
+
+step Morgan Pestle
+  tip He keeps one Perfume Bottle and one Cologne Bottle, used or new.
+  turnin 9024 npc 279
+  accept 9025 npc 279
+
+step Aristan Mottar: the proof
+  tip Pays a Box of Chocolates and a Handful of Rose Petals.
+  turnin 9025 npc 16105
+  accept 9026 npc 16105
+
+step Innkeeper Allison: the supplier
+  turnin 9026 npc 6740
+  accept 9027 npc 6740
+
+step Evert Sorisam
+  tip He is in The Finest Thread, the tailor along the Canals.
+  turnin 9027 npc 16106
+  accept 9028 npc 16106
+
+step The path to Ravenholdt
+  zone Hillsbrad Foothills
+  when onquest 9028
+  tip The path starts in the hills north of Durnholde Keep and climbs through a tunnel to Ravenholdt Manor.
+  goto 75,24 "The foot of the path" era
+  goto 77,18 "The tunnel" era
+
+step Behind Ravenholdt Manor
+  zone Hillsbrad Foothills
+  when onquest 9028
+  tip Do not go into the manor. Keep right of it, past the archery range, then turn left where the ground drops.
+  goto 84,25 "The slope behind the manor" era
+
+step Apothecary Staffron Lerent
+  zone Alterac Mountains
+  tip He stands by a small pond at the end of the slope.
+  turnin 9028 npc 16107
+
+step Fragrant Cauldron: your outfit
+  zone Alterac Mountains
+  tip One outfit for each character. They bind to you, so pick the one you like best.
+  turnin 9029 "A Bubbling Cauldron" direct object 181073 choose 22276 22278 22280 22277 22281 22282
+
+# ---- Optional: the gift hunt
+
+step The gift hunt (optional)
+  tip You have the event's main reward. The gift hunt takes an hour or more across three cities: each city pays a one-hour buff, and all three together a vote for a leader, chocolates, and rose petals or arrows.
+  note "Perfume works on men and Cologne on women. Offer a Love Token to people with a heart over their head."
+  note "Guards give cards, townsfolk give local gifts, and both can give pledges."
+  note "Adored lasts an hour: you still get gifts, only smaller ones. Heartbroken stops all gifts for an hour, unless another player gives you a Friendship Bracelet."
+  task "Tick this to start the gift hunt, or stop here"
+
+step Ironforge: fifteen gifts
+  zone Ironforge
+  when !has 22132
+  when !has 22262
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22288 "Case of Homebrew" anywhere -- five of Dwarven Homebrew, from townsfolk
+  collect 22287 "Parcel of Cards" anywhere -- five of Ironforge Guard's Card, from guards
+  collect 22286 "Ironforge Pledge Collection" anywhere -- five of Pledge of Loyalty: Ironforge
+
+step Ironforge: combine the bundles
+  zone Ironforge
+  when !has 22262
+  tip Gives +30 Stamina for an hour.
+  collect 22132 "Ironforge Gift Collection" anywhere -- right-click one of the three bundles
+
+step Darnassus: fifteen gifts
+  zone Darnassus
+  when !has 22133
+  when !has 22262
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22291 "Box of Woodcrafts" anywhere -- five of Handmade Woodcraft, from townsfolk
+  collect 22289 "Stack of Cards" anywhere -- five of Sentinel's Card, from guards
+  collect 22290 "Darnassus Pledge Collection" anywhere -- five of Pledge of Loyalty: Darnassus
+
+step Darnassus: combine the bundles
+  zone Darnassus
+  when !has 22262
+  tip Gives +30 Agility for an hour.
+  collect 22133 "Darnassus Gift Collection" anywhere -- right-click one of the three bundles
+
+step Stormwind: fifteen gifts
+  zone Stormwind City
+  when !has 22131
+  when !has 22262
+  tip Right-click five of the same gift to wrap them into one bundle. You need all three bundles.
+  collect 22283 "Sack of Homemade Bread" anywhere -- five of Homemade Bread, from townsfolk
+  collect 22284 "Bundle of Cards" anywhere -- five of Stormwind Guard's Card, from guards
+  collect 22285 "Stormwind Pledge Collection" anywhere -- five of Pledge of Loyalty: Stormwind
+
+step Stormwind: combine the bundles
+  zone Stormwind City
+  when !has 22262
+  tip Gives +30 Intellect for an hour.
+  collect 22131 "Stormwind Gift Collection" anywhere -- right-click one of the three bundles
+
+step Alliance Gift Collection
+  zone Stormwind City
+  collect 22262 "Alliance Gift Collection" anywhere -- right-click one of the three city collections
+
+step Kwee Q. Peddlefeet
+  zone Stormwind City
+  tip Your gift is a vote for the leader he floats beside. He is next to every city's leader, so take it to another city to vote there instead.
+  turnin 8993 "Gift Giving" direct npc 16075 @80.6,37.9
