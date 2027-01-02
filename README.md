@@ -1,6 +1,14 @@
-# Feast of Winter Veil
+# World Events
 
-A Polestar community guide for the Winter Veil event in WoW: Forever, with one guide for each faction.
+Polestar community guides for the world events in WoW: Forever. Each event has its own folder in the
+guide menu, under Events, and new events arrive as updates.
+
+| Event | Guide | When |
+| --- | --- | --- |
+| Stranglethorn Fishing Extravaganza | one for both factions | every Sunday |
+| Feast of Winter Veil | one for each faction | December 15 to January 2 |
+
+## Feast of Winter Veil
 
 Each guide covers, for the levels you have reached:
 
@@ -17,6 +25,11 @@ Quest, item and place data was checked on December 29, 2026 against the WoW Fore
 
 ## Changing the guides
 
-The guides are `guides/alliance.guide` and `guides/horde.guide`. Every pull request checks them with
+Every event has its own file in `guides/`; Winter Veil's are `guides/alliance.guide` and
+`guides/horde.guide`. The pack began as the Winter Veil guide, so its id stays `winter-veil` and every
+guide id starts with `winter-veil/`. `folder` in `pack.json` keeps the addon folder's first name, so an
+update replaces the installed addon. Do not change either.
+
+Every pull request checks them with
 Polestar's own tools (`.github/workflows/check.yml`). To publish, raise `version` in `pack.json` and
 push a matching tag, such as `v1.0.0`.
