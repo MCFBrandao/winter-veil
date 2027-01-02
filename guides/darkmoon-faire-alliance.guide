@@ -87,9 +87,10 @@ step Auction House: Dark Iron Ale Mugs
   auction 11325 "Dark Iron Ale Mug" x2 optional
   task "Buy two mugs if you want the Jubling, then tick this"
 
-# ---- The free voucher, in the capitals
+# ---- The free voucher, in Ironforge
 
 step Melnan Darkstone: the free voucher
+  zone Ironforge
   when level>=6
   tip He walks around Ironforge, near the bank and the Auction House. Skip this step if you are far from Ironforge: it is worth 5 tickets.
   accept 7905 "The Darkmoon Faire" npc 14842

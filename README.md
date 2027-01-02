@@ -27,9 +27,9 @@ Quest, item and place data was checked on December 29, 2026 against the WoW Fore
 ## Changing the guides
 
 Every event has its own file in `guides/`; Winter Veil's are `guides/alliance.guide` and
-`guides/horde.guide`. The pack began as the Winter Veil guide, so its id stays `winter-veil` and every
-guide id starts with `winter-veil/`. `folder` in `pack.json` keeps the addon folder's first name, so an
-update replaces the installed addon. Do not change either.
+`guides/horde.guide`. The pack began as the Winter Veil guide, so its id
+stays `winter-veil` and every guide id starts with `winter-veil/`. Do not change it: players' installed
+addon and progress depend on it.
 
 Every pull request checks them with
 Polestar's own tools (`.github/workflows/check.yml`). To publish, raise `version` in `pack.json` and
