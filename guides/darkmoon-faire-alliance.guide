@@ -15,7 +15,8 @@ why A free buff, a 14-slot bag for 50 tickets and prizes, for one week each mont
 # Sources, read 2027-01-02: the WoW Forever Darkmoon Faire pages of Wowhead and Icy Veins (dates,
 # tiers, tickets, prizes, Sayge's answers); forever-db (quest ids, items, counts, levels, spawns).
 # Places are the spawns in forever-db. They match Wowhead's, except for Chronos, whom Wowhead puts on
-# Gelvas Grimegate's spot.
+# Gelvas Grimegate's spot; a guide updated on December 30 confirms 43.6, 70.8.
+# Flik's restock is 20 minutes (Wowhead and Method); Polestar's 30 is from Classic data, so not used.
 # Reputation cutoffs are Wowhead's; its commenters report slightly lower ones for the first two tiers.
 # ASSUMED: each hand-in goes straight through its giver's window, hence `direct`, as in Classic.
 
@@ -291,7 +292,7 @@ step Morja: the Jubling
 
 step Flik: the frogs
   zone Elwynn Forest
-  tip Two frog pets, sold by a boy who runs all over the grounds. He carries one Wood Frog Box at a time: if it is gone, come back in about half an hour.
+  tip Two frog pets, sold by a boy who runs all over the grounds. He carries one Wood Frog Box at a time: if it is gone, come back in about 20 minutes.
   buy 11026 "Tree Frog Box" npc 14860 optional
   buy 11027 "Wood Frog Box" npc 14860 optional
   task "Buy the frogs you want, then tick this"
